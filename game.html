@@ -798,9 +798,25 @@ cape.rotation.z = Math.sin(runCycle*0.4)*0.06;
   }
 if (heroMixer) heroMixer.update(dt);
 
+
 if (hero3D) {
   hero3D.position.copy(player.position);
+
+  // Le héros regarde dans la direction du déplacement
+  if (Math.abs(moveX) + Math.abs(moveZ) > 0.01) {
+    const targetRotation = Math.atan2(moveX, moveZ);
+
+    let difference = targetRotation - hero3D.rotation.y;
+
+    difference = Math.atan2(
+      Math.sin(difference),
+      Math.cos(difference)
+    );
+
+    hero3D.rotation.y += difference * Math.min(1, dt * 8);
+  }
 }
+
  
 camera.position.x += (player.position.x - camera.position.x) * Math.min(1, dt * 4);
 camera.position.z += ((player.position.z + 9) - camera.position.z) * Math.min(1, dt * 4);
