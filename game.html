@@ -247,96 +247,180 @@ for(let z=-65; z<10; z+=12) {
 
 
 // Personnage : FASO HERO
+
 const player = new THREE.Group();
 
-const heroGreen = new THREE.MeshStandardMaterial({color:0x087d55, metalness:0.25, roughness:0.45});
-const heroRed = new THREE.MeshStandardMaterial({color:0xc83232, metalness:0.2, roughness:0.45});
+// Couleurs de FASO HERO
+const heroGreen = new THREE.MeshStandardMaterial({color:0x087d55, metalness:0.25, roughness:0.4});
+const heroRed = new THREE.MeshStandardMaterial({color:0xc83232, metalness:0.2, roughness:0.4});
 const heroGold = new THREE.MeshStandardMaterial({color:0xffc928, metalness:0.65, roughness:0.3});
-const heroDark = new THREE.MeshStandardMaterial({color:0x18243a, roughness:0.55});
-const skin = new THREE.MeshStandardMaterial({color:0x8d5738, roughness:0.7});
+const heroDark = new THREE.MeshStandardMaterial({color:0x18243a, roughness:0.5});
+const heroSkin = new THREE.MeshStandardMaterial({color:0x8d5738, roughness:0.65});
+const heroEyes = new THREE.MeshStandardMaterial({color:0x101010});
 
-// Torse et plastron
-const torso = new THREE.Mesh(new THREE.BoxGeometry(0.95,1.15,0.48), heroGreen);
-torso.position.y=1.42;
-torso.castShadow=true;
+// Fonction pour créer une pièce du héros
+function heroPart(geometry, material, x, y, z, sx=1, sy=1, sz=1) {
+  const part = new THREE.Mesh(geometry, material);
+  part.position.set(x,y,z);
+  part.scale.set(sx,sy,sz);
+  part.castShadow = true;
+  part.receiveShadow = true;
+  return part;
+}
+
+// Torse avec proportions humaines
+const torso = heroPart(
+  new THREE.SphereGeometry(0.5,20,16),
+  heroGreen,0,1.42,0,1,1.25,0.65
+);
 player.add(torso);
 
-const chest = new THREE.Mesh(new THREE.BoxGeometry(0.62,0.62,0.08), heroRed);
-chest.position.set(0,1.48,0.27);
+// Plastron rouge
+const chest = heroPart(
+  new THREE.SphereGeometry(0.35,16,12),
+  heroRed,0,1.55,0.29,1.15,1,0.35
+);
 player.add(chest);
 
 // Emblème doré
-const emblem = new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.07,6), heroGold);
-emblem.rotation.x=Math.PI/2;
-emblem.position.set(0,1.55,0.34);
+const emblem = heroPart(
+  new THREE.CylinderGeometry(0.17,0.17,0.07,6),
+  heroGold,0,1.58,0.42
+);
+emblem.rotation.x = Math.PI/2;
 player.add(emblem);
 
-// Tête et cheveux
-const head = new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12), skin);
-head.position.y=2.25;
-player.add(head);
+// Cou
+player.add(heroPart(
+  new THREE.CylinderGeometry(0.13,0.15,0.25,12),
+  heroSkin,0,2.02,0
+));
 
-const hair = new THREE.Mesh(new THREE.SphereGeometry(0.35,12,8,0,Math.PI*2,0,Math.PI/2), heroDark);
-hair.position.y=2.43;
-player.add(hair);
+// Tête
+player.add(heroPart(
+  new THREE.SphereGeometry(0.32,20,16),
+  heroSkin,0,2.3,0,0.9,1.12,0.9
+));
 
-// Masque doré
-const mask = new THREE.Mesh(new THREE.BoxGeometry(0.58,0.14,0.12), heroGold);
-mask.position.set(0,2.29,0.29);
-player.add(mask);
+// Cheveux
+player.add(heroPart(
+  new THREE.SphereGeometry(0.31,16,12,0,Math.PI*2,0,Math.PI/2),
+  heroDark,0,2.48,0,1.05,0.75,1
+));
 
-// Épaules et bras
-const arms = [];
+// Visière dorée
+player.add(heroPart(
+  new THREE.BoxGeometry(0.53,0.13,0.12),
+  heroGold,0,2.34,0.27
+));
+
+// Yeux
 for(const side of [-1,1]) {
-  const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.25,12,10), heroGold);
-  shoulder.position.set(side*0.58,1.82,0);
-  player.add(shoulder);
-
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25,0.72,0.28), heroGreen);
-  arm.position.set(side*0.62,1.35,0);
-  arm.castShadow=true;
-  player.add(arm);
-  arms.push(arm);
-
-  const glove = new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8), heroRed);
-  glove.position.set(side*0.62,0.94,0.02);
-  player.add(glove);
+  player.add(heroPart(
+    new THREE.SphereGeometry(0.045,10,8),
+    heroEyes,side*0.12,2.35,0.335
+  ));
 }
 
-// Cape rouge
+// Ceinture
+player.add(heroPart(
+  new THREE.BoxGeometry(0.78,0.15,0.42),
+  heroGold,0,0.91,0
+));
+
+// Cape rouge en forme de tissu
+const capeShape = new THREE.Shape();
+capeShape.moveTo(-0.35,0.2);
+capeShape.lineTo(0.35,0.2);
+capeShape.lineTo(0.62,-1.1);
+capeShape.lineTo(0,-0.94);
+capeShape.lineTo(-0.62,-1.1);
+capeShape.closePath();
+
 const cape = new THREE.Mesh(
-  new THREE.BoxGeometry(0.82,1.25,0.08),
-  heroRed
+  new THREE.ShapeGeometry(capeShape),
+  new THREE.MeshStandardMaterial({
+    color:0xc83232,
+    side:THREE.DoubleSide,
+    roughness:0.65
+  })
 );
-cape.position.set(0,1.48,-0.34);
-cape.rotation.x=-0.12;
+cape.position.set(0,1.78,-0.32);
+cape.rotation.x = -0.08;
+cape.castShadow = true;
 player.add(cape);
 
-// Ceinture dorée
-const belt = new THREE.Mesh(new THREE.BoxGeometry(0.9,0.16,0.52), heroGold);
-belt.position.y=0.88;
-player.add(belt);
+// Bras articulés
+const arms = [];
 
-// Jambes et bottes
-const legs = [];
-for(const x of [-0.23,0.23]) {
-  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.29,0.68,0.32), heroDark);
-  leg.position.set(x,0.48,0);
-  leg.castShadow=true;
-  player.add(leg);
-  legs.push(leg);
+for(const side of [-1,1]) {
+  const arm = new THREE.Group();
+  arm.position.set(side*0.48,1.78,0);
+  
+  arm.add(heroPart(
+    new THREE.SphereGeometry(0.2,14,12),
+    heroGold,0,0,0,1,1,1
+  ));
 
-  const boot = new THREE.Mesh(new THREE.BoxGeometry(0.34,0.22,0.48), heroRed);
-  boot.position.set(x,0.12,0.08);
-  player.add(boot);
+  arm.add(heroPart(
+    new THREE.CylinderGeometry(0.13,0.17,0.43,12),
+    heroGreen,0,-0.27,0
+  ));
 
-  const knee = new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8), heroGold);
-  knee.position.set(x,0.7,0.17);
-  player.add(knee);
+  arm.add(heroPart(
+    new THREE.SphereGeometry(0.14,12,10),
+    heroGold,0,-0.5,0
+  ));
+
+  arm.add(heroPart(
+    new THREE.CylinderGeometry(0.11,0.14,0.38,12),
+    heroRed,0,-0.72,0
+  ));
+
+  arm.add(heroPart(
+    new THREE.SphereGeometry(0.15,12,10),
+    heroDark,0,-0.96,0.02
+  ));
+
+  player.add(arm);
+  arms.push(arm);
 }
 
+// Jambes articulées
+const legs = [];
+
+for(const side of [-1,1]) {
+  const leg = new THREE.Group();
+  leg.position.set(side*0.22,0.95,0);
+
+  leg.add(heroPart(
+    new THREE.CylinderGeometry(0.14,0.17,0.48,12),
+    heroDark,0,-0.24,0
+  ));
+
+  leg.add(heroPart(
+    new THREE.SphereGeometry(0.15,12,10),
+    heroGold,0,-0.49,0.05
+  ));
+
+  leg.add(heroPart(
+    new THREE.CylinderGeometry(0.11,0.14,0.42,12),
+    heroGreen,0,-0.73,0
+  ));
+
+  leg.add(heroPart(
+    new THREE.BoxGeometry(0.31,0.2,0.43),
+    heroRed,0,-0.99,0.09
+  ));
+
+  player.add(leg);
+  legs.push(leg);
+}
+
+// Position du héros sur la route
 player.position.set(0,0,4);
 scene.add(player);
+
 
 // Organisation des trois voies
 const lanes = [-3, 0, 3];
