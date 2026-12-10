@@ -71,38 +71,49 @@ body {
   z-index: 10;
 }
 
-.control {
-  width: 68px;
-  height: 68px;
-  border: 2px solid white;
+
+#joystick-base {
+  position: absolute;
+  bottom: 28px;
+  left: 25px;
+  width: 140px;
+  height: 140px;
+  border: 3px solid #ffffff88;
   border-radius: 50%;
-  background: #123b2bdd;
-  color: white;
-  font-size: 28px;
+  background: #092b2088;
+  z-index: 12;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#joystick-thumb {
+  width: 58px;
+  height: 58px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f5c542, #b87912);
+  box-shadow: 0 3px 12px #0008;
+  pointer-events: none;
+}
+
+#jump {
+  position: absolute;
+  bottom: 55px;
+  right: 30px;
+  z-index: 12;
+  width: 82px;
+  height: 82px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #d49a25ee;
+  color: #092b20;
+  font-size: 16px;
   font-weight: bold;
   touch-action: none;
 }
 
-#jump {
-  width: 82px;
-  height: 82px;
-  background: #d49a25ee;
-  color: #092b20;
-  font-size: 16px;
-}
-  #map-button {
-  position: absolute;
-  top: 65px;
-  right: 12px;
-  z-index: 15;
-  padding: 11px 14px;
-  border: 2px solid #f5c542;
-  border-radius: 12px;
-  background: #092b20ee;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-}
 
 #restart {
   display: none;
