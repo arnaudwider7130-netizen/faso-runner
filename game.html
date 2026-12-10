@@ -701,18 +701,34 @@ function animate() {
       spawnTimer=0;
     }
 
-    // Déplacement du personnage
-    const targetX=lanes[lane];
-    player.position.x += (targetX-player.position.x)*Math.min(1,dt*12);
+    
+// Déplacement libre du personnage
+if (running) {
+  const length = Math.hypot(moveX, moveZ) || 1;
 
-    if(jumping) {
-      player.position.y += jumpVelocity*dt;
-      jumpVelocity -= 19*dt;
-      if(player.position.y<=0) {
-        player.position.y=0;
-        jumping=false;
-      }
-    }
+  player.position.x += (moveX / length) * walkSpeed * dt;
+  player.position.z += (moveZ / length) * walkSpeed * dt;
+
+  // Limites provisoires de la zone
+  player.position.x = THREE.MathUtils.clamp(
+    player.position.x, -30, 30
+  );
+
+  player.position.z = THREE.MathUtils.clamp(
+    player.position.z, -55, 12
+  );
+}
+
+if (jumping) {
+  player.position.y += jumpVelocity * dt;
+  jumpVelocity -= 19 * dt;
+
+  if (player.position.y <= 0) {
+    player.position.y = 0;
+    jumping = false;
+  }
+}
+
 
    
 // Animation dynamique de FASO HERO
