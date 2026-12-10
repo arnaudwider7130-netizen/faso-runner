@@ -463,6 +463,7 @@ player.position.set(0,0,4);
 scene.add(player);
 
 // Nouveau héros 3D animé
+let hero3D = null;
 let heroMixer = null;
 
 const heroLoader = new GLTFLoader();
@@ -470,7 +471,7 @@ const heroLoader = new GLTFLoader();
 heroLoader.load(
   'https://threejs.org/examples/models/gltf/Xbot.glb',
   function(gltf) {
-    const hero3D = gltf.scene;
+     hero3D = gltf.scene;
 
     hero3D.scale.set(1, 1, 1);
     hero3D.position.set(0, 0, 4);
@@ -746,7 +747,11 @@ cape.rotation.z = Math.sin(runCycle*0.4)*0.06;
     if(elapsed>20) speed=19;
     if(elapsed>45) speed=21;
   }
+if (heroMixer) heroMixer.update(dt);
 
+if (hero3D) {
+  hero3D.position.copy(player.position);
+}
   camera.position.x += (player.position.x*0.35-camera.position.x)*0.05;
   camera.lookAt(player.position.x*0.25,1.2,0);
 
