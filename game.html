@@ -245,69 +245,99 @@ for(let z=-65; z<10; z+=12) {
   makeHouse(11,z+3,0xe2b96e);
 }
 
-// Personnage
+
+// Personnage : FASO HERO
 const player = new THREE.Group();
 
-const body = new THREE.Mesh(
-  new THREE.BoxGeometry(0.8,1.1,0.45),
-  new THREE.MeshStandardMaterial({color:0x087d55})
-);
-body.position.y=1.35;
-body.castShadow=true;
-player.add(body);
+const heroGreen = new THREE.MeshStandardMaterial({color:0x087d55, metalness:0.25, roughness:0.45});
+const heroRed = new THREE.MeshStandardMaterial({color:0xc83232, metalness:0.2, roughness:0.45});
+const heroGold = new THREE.MeshStandardMaterial({color:0xffc928, metalness:0.65, roughness:0.3});
+const heroDark = new THREE.MeshStandardMaterial({color:0x18243a, roughness:0.55});
+const skin = new THREE.MeshStandardMaterial({color:0x8d5738, roughness:0.7});
 
-const head = new THREE.Mesh(
-  new THREE.SphereGeometry(0.35,16,12),
-  new THREE.MeshStandardMaterial({color:0x8d5738})
-);
-head.position.y=2.15;
+// Torse et plastron
+const torso = new THREE.Mesh(new THREE.BoxGeometry(0.95,1.15,0.48), heroGreen);
+torso.position.y=1.42;
+torso.castShadow=true;
+player.add(torso);
+
+const chest = new THREE.Mesh(new THREE.BoxGeometry(0.62,0.62,0.08), heroRed);
+chest.position.set(0,1.48,0.27);
+player.add(chest);
+
+// Emblème doré
+const emblem = new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.07,6), heroGold);
+emblem.rotation.x=Math.PI/2;
+emblem.position.set(0,1.55,0.34);
+player.add(emblem);
+
+// Tête et cheveux
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12), skin);
+head.position.y=2.25;
 player.add(head);
 
+const hair = new THREE.Mesh(new THREE.SphereGeometry(0.35,12,8,0,Math.PI*2,0,Math.PI/2), heroDark);
+hair.position.y=2.43;
+player.add(hair);
+
+// Masque doré
+const mask = new THREE.Mesh(new THREE.BoxGeometry(0.58,0.14,0.12), heroGold);
+mask.position.set(0,2.29,0.29);
+player.add(mask);
+
+// Épaules et bras
+const arms = [];
+for(const side of [-1,1]) {
+  const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.25,12,10), heroGold);
+  shoulder.position.set(side*0.58,1.82,0);
+  player.add(shoulder);
+
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25,0.72,0.28), heroGreen);
+  arm.position.set(side*0.62,1.35,0);
+  arm.castShadow=true;
+  player.add(arm);
+  arms.push(arm);
+
+  const glove = new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8), heroRed);
+  glove.position.set(side*0.62,0.94,0.02);
+  player.add(glove);
+}
+
+// Cape rouge
+const cape = new THREE.Mesh(
+  new THREE.BoxGeometry(0.82,1.25,0.08),
+  heroRed
+);
+cape.position.set(0,1.48,-0.34);
+cape.rotation.x=-0.12;
+player.add(cape);
+
+// Ceinture dorée
+const belt = new THREE.Mesh(new THREE.BoxGeometry(0.9,0.16,0.52), heroGold);
+belt.position.y=0.88;
+player.add(belt);
+
+// Jambes et bottes
 const legs = [];
-for(let x of [-0.22,0.22]) {
-  const leg = new THREE.Mesh(
-    new THREE.BoxGeometry(0.25,0.75,0.3),
-    new THREE.MeshStandardMaterial({color:0x172c45})
-  );
-  leg.position.set(x,0.45,0);
+for(const x of [-0.23,0.23]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.29,0.68,0.32), heroDark);
+  leg.position.set(x,0.48,0);
+  leg.castShadow=true;
   player.add(leg);
   legs.push(leg);
+
+  const boot = new THREE.Mesh(new THREE.BoxGeometry(0.34,0.22,0.48), heroRed);
+  boot.position.set(x,0.12,0.08);
+  player.add(boot);
+
+  const knee = new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8), heroGold);
+  knee.position.set(x,0.7,0.17);
+  player.add(knee);
 }
 
 player.position.set(0,0,4);
 scene.add(player);
 
-// Objets du parcours
-const objects = [];
-const lanes = [-3,0,3];
-
-function createObject(type,lane,z) {
-  let mesh;
-
-  if(type==='coin') {
-    mesh = new THREE.Mesh(
-      new THREE.TorusGeometry(0.38,0.12,10,20),
-      new THREE.MeshStandardMaterial({
-        color:0xffd32a,
-        metalness:0.6,
-        roughness:0.3
-      })
-    );
-    mesh.position.y=1.3;
-  } else {
-    mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(1.1,1.1,1),
-      new THREE.MeshStandardMaterial({color:0xd94b2b})
-    );
-    mesh.position.y=0.55;
-  }
-
-  mesh.position.x=lanes[lane];
-  mesh.position.z=z;
-  mesh.castShadow=true;
-  scene.add(mesh);
-  objects.push({mesh,type,lane,active:true});
-}
 
 let lane=1;
 let coins=0;
