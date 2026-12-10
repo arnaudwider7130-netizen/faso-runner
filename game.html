@@ -518,7 +518,30 @@ function updateHUD() {
   document.getElementById('xp').textContent=xp;
   document.getElementById('lives').textContent=lives;
 }
+let missionTSRCompleted = false;
 
+window.startMission = function() {
+  if (missionTSRCompleted) {
+    alert("Mission déjà réussie ! Découvre un autre lieu.");
+    return;
+  }
+
+  const answer = prompt(
+    "MISSION 1 : GARE TSR DE GOUNGHIN\n\nQuel est le rôle principal d'une gare routière ?\n\nA) Soigner les voyageurs\nB) Organiser les départs et arrivées des bus\nC) Vendre des médicaments\n\nRéponds par A, B ou C."
+  );
+
+  if (answer === null) return;
+
+  if (answer.trim().toUpperCase() === "B") {
+    missionTSRCompleted = true;
+    xp += 100;
+    coins += 50;
+    updateHUD();
+    alert("Bravo ! Mission réussie ! +100 XP et +50 Faso Coins.");
+  } else {
+    alert("Pas tout à fait ! Réessaie et apprends en explorant.");
+  }
+};
 function moveLeft() {
   if(running) lane=Math.max(0,lane-1);
 }
