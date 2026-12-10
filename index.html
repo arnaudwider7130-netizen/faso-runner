@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b2b">
+  <title>FASO RUNNER</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(160deg, #092b20, #17633d, #c18b32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .welcome {
+      width: 100%;
+      max-width: 480px;
+      padding: 35px 22px;
+      border: 1px solid #ffffff55;
+      border-radius: 24px;
+      background: #071d18aa;
+      box-shadow: 0 15px 40px #0005;
+    }
+    .flag { font-size: 42px; }
+    h1 { font-size: 38px; margin: 15px 0; }
+    p { line-height: 1.6; color: #e7f4e9; }
+    button {
+      margin-top: 22px;
+      padding: 15px 32px;
+      border: 0;
+      border-radius: 30px;
+      background: #f5c542;
+      color: #173522;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main class="welcome">
+    <div class="flag">🇧🇫</div>
+    <h1>FASO RUNNER</h1>
+    <p>Explore le Burkina Faso, cours à travers ses quartiers et découvre ses villes !</p>
+    <p>De Gounghin vers tout le pays.</p>
+    <button onclick="startGame()">COMMENCER</button>
+    <p id="message">Une aventure commence à Ouagadougou.</p>
+  </main>
+
+  <script>
+    function startGame() {
+      document.getElementById("message").textContent =
+        "Bienvenue à Gounghin ! Prépare-toi à explorer le Faso.";
+    }
+  </script>
+</body>
+</html>
