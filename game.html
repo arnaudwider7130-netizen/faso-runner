@@ -599,30 +599,55 @@ window.startMission = function() {
     alert("Pas tout à fait ! Réessaie et apprends en explorant.");
   }
 };
-function moveLeft() {
-  if(running) lane=Math.max(0,lane-1);
-}
 
-function moveRight() {
-  if(running) lane=Math.min(2,lane+1);
+let moveX = 0;
+let moveZ = 0;
+const walkSpeed = 7;
+
+function setDirection(x, z) {
+  moveX = x;
+  moveZ = z;
 }
 
 function jump() {
-  if(running && !jumping) {
-    jumping=true;
-    jumpVelocity=8;
+  if (running && !jumping) {
+    jumping = true;
+    jumpVelocity = 8;
   }
 }
 
-document.getElementById('left').addEventListener('pointerdown',moveLeft);
-document.getElementById('right').addEventListener('pointerdown',moveRight);
-document.getElementById('jump').addEventListener('pointerdown',jump);
+const directions = {
+  left: [-1, 0],
+  right: [1, 0],
+  forward: [0, -1],
+  backward: [0, 1]
+};
 
-window.addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft' || e.key==='a') moveLeft();
-  if(e.key==='ArrowRight' || e.key==='d') moveRight();
-  if(e.key==='ArrowUp' || e.key===' ') jump();
+Object.entries(directions).forEach(([id, direction]) => {
+  const button = document.getElementById(id);
+
+  button.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    setDirection(...direction);
+  });
+
+  button.addEventListener('pointerup', () => setDirection(0, 0));
+  button.addEventListener('pointerleave', () => setDirection(0, 0));
+  button.addEventListener('pointercancel', () => setDirection(0, 0));
 });
+
+document.getElementById('jump').addEventListener('pointerdown', jump);
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') setDirection(-1, 0);
+  if (e.key === 'ArrowRight' || e.key === 'd') setDirection(1, 0);
+  if (e.key === 'ArrowUp' || e.key === 'w') setDirection(0, -1);
+  if (e.key === 'ArrowDown' || e.key === 's') setDirection(0, 1);
+  if (e.key === ' ') jump();
+});
+
+window.addEventListener('keyup', () => setDirection(0, 0));
+
 
 // Apparition des pièces et obstacles
 function spawn() {
