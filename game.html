@@ -247,6 +247,28 @@ function makeHouse(x,z,color) {
   roof.position.y=3.3;
   roof.rotation.y=Math.PI/4;
   group.add(roof);
+  // Porte et fenêtres de la maison
+const door = new THREE.Mesh(
+  new THREE.BoxGeometry(0.7,1.4,0.08),
+  new THREE.MeshStandardMaterial({color:0x54321f})
+);
+door.position.set(0,0.7,1.54);
+group.add(door);
+
+const windowMaterial = new THREE.MeshStandardMaterial({
+  color:0x8bd5ed,
+  metalness:0.2,
+  roughness:0.25
+});
+
+for(const wx of [-1,1]){
+  const window = new THREE.Mesh(
+    new THREE.BoxGeometry(0.65,0.65,0.08),
+    windowMaterial
+  );
+  window.position.set(wx,1.9,1.54);
+  group.add(window);
+}
 
   group.position.set(x,0,z);
   scene.add(group);
