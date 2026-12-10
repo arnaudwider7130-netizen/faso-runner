@@ -496,24 +496,24 @@ heroLoader.load(
     // Masquer l'ancien personnage
     player.visible = false;
 
-    // Activer l'animation
-    heroMixer = new THREE.AnimationMixer(hero3D);
+   
+// Activer une vraie animation de marche ou de course
+heroMixer = new THREE.AnimationMixer(hero3D);
 
-    const runningAnimation = THREE.AnimationClip.findByName(
-      gltf.animations,
-      'Running'
-    );
+const stepAnimation = gltf.animations.find(
+  clip => /walk|run/i.test(clip.name)
+) || gltf.animations[0];
 
-    if (runningAnimation) {
-      heroMixer.clipAction(runningAnimation).play();
-    } else if (gltf.animations.length > 0) {
-      heroMixer.clipAction(gltf.animations[0]).play();
-    }
-  },
-  undefined,
-  function(error) {
-    console.error('Erreur de chargement du héros 3D :', error);
-  }
+if (stepAnimation) {
+  const action = heroMixer.clipAction(stepAnimation);
+  action.reset();
+  action.setLoop(THREE.LoopRepeat);
+  action.play();
+  console.log("Animation active :", stepAnimation.name);
+} else {
+  console.warn("Aucune animation de marche trouvée.");
+}
+ 
 );
 
 
