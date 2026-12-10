@@ -90,7 +90,13 @@
         maxZoom: 19
       }
     ).addTo(map);
+const tsr = L.marker([12.35685, -1.54869]).addTo(map);
 
+tsr.bindPopup(`
+  <strong>GOUNGHIN SUD</strong><br>
+  Première zone d'aventure de FASO RUNNER.<br>
+  <strong>Mission :</strong> découvrir ce lieu et son rôle dans la ville.
+`);
     L.control.scale({
       metric: true,
       imperial: false
