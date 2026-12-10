@@ -479,8 +479,7 @@ const heroLoader = new GLTFLoader();
 heroLoader.load(
   'https://threejs.org/examples/models/gltf/Xbot.glb',
   function(gltf) {
-     hero3D = gltf.scene;
-
+    hero3D = gltf.scene;
     hero3D.scale.set(1, 1, 1);
     hero3D.position.set(0, 0, 4);
 
@@ -492,29 +491,29 @@ heroLoader.load(
     });
 
     scene.add(hero3D);
-
-    // Masquer l'ancien personnage
     player.visible = false;
 
-   
-// Activer une vraie animation de marche ou de course
-heroMixer = new THREE.AnimationMixer(hero3D);
+    heroMixer = new THREE.AnimationMixer(hero3D);
 
-const stepAnimation = gltf.animations.find(
-  clip => /walk|run/i.test(clip.name)
-) || gltf.animations[0];
+    const stepAnimation = gltf.animations.find(
+      clip => /walk|run/i.test(clip.name)
+    ) || gltf.animations[0];
 
-if (stepAnimation) {
-  const action = heroMixer.clipAction(stepAnimation);
-  action.reset();
-  action.setLoop(THREE.LoopRepeat);
-  action.play();
-  console.log("Animation active :", stepAnimation.name);
-} else {
-  console.warn("Aucune animation de marche trouvée.");
-}
- 
+    if (stepAnimation) {
+      const action = heroMixer.clipAction(stepAnimation);
+      action.reset();
+      action.setLoop(THREE.LoopRepeat);
+      action.play();
+      console.log("Animation active :", stepAnimation.name);
+    }
+  },
+  undefined,
+  function(error) {
+    console.error("Erreur de chargement du héros :", error);
+  }
 );
+
+
 
 
 // Organisation des trois voies
