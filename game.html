@@ -247,7 +247,7 @@ renderer.domElement.addEventListener("touchmove", (e) => {
     cameraZoom = THREE.MathUtils.clamp(
       pinchStartZoom * pinchStartDistance / currentDistance,
       4,
-      22
+      100
     );
   }
 }, { passive: false });
