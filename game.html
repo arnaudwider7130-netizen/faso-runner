@@ -625,25 +625,56 @@ function jump() {
   }
 }
 
-const directions = {
-  left: [-1, 0],
-  right: [1, 0],
-  forward: [0, -1],
-  backward: [0, 1]
-};
+const joystickBase = document.getElementById('joystick-base');
+const joystickThumb = document.getElementById('joystick-thumb');
 
-Object.entries(directions).forEach(([id, direction]) => {
-  const button = document.getElementById(id);
+let joystickActive = false;
 
-  button.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    setDirection(...direction);
-  });
+function updateJoystick(e) {
+  const rect = joystickBase.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
 
-  button.addEventListener('pointerup', () => setDirection(0, 0));
-  button.addEventListener('pointerleave', () => setDirection(0, 0));
-  button.addEventListener('pointercancel', () => setDirection(0, 0));
+  let dx = e.clientX - centerX;
+  let dy = e.clientY - centerY;
+
+  const max = rect.width * 0.34;
+  const distance = Math.hypot(dx, dy);
+
+  if (distance > max) {
+    dx = (dx / distance) * max;
+    dy = (dy / distance) * max;
+  }
+
+  joystickThumb.style.transform =
+    `translate(${dx}px, ${dy}px)`;
+
+  moveX = dx / max;
+  moveZ = dy / max;
+}
+
+joystickBase.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  joystickActive = true;
+  joystickBase.setPointerCapture(e.pointerId);
+  updateJoystick(e);
 });
+
+joystickBase.addEventListener('pointermove', e => {
+  if (joystickActive) updateJoystick(e);
+});
+
+function stopJoystick() {
+  joystickActive = false;
+  moveX = 0;
+  moveZ = 0;
+  joystickThumb.style.transform = 'translate(0px, 0px)';
+}
+
+joystickBase.addEventListener('pointerup', stopJoystick);
+joystickBase.addEventListener('pointercancel', stopJoystick);
+
+
 
 document.getElementById('jump').addEventListener('pointerdown', jump);
 
