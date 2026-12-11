@@ -482,7 +482,44 @@ scene.add(player);
 
 // Nouveau héros 3D animé
 let hero3D = null;
+
 let heroMixer = null;
+let heroActions = {};
+let currentHeroAction = null;
+
+function playHeroAnimation(name) {
+  let nextAction = heroActions[name];
+
+  if (!nextAction && name === 'run') {
+    nextAction = heroActions.walk;
+  }
+
+  if (!nextAction && name === 'walk') {
+    nextAction = heroActions.run;
+  }
+
+  if (!nextAction) {
+    if (name === 'idle' && currentHeroAction) {
+      currentHeroAction.fadeOut(0.2);
+      currentHeroAction = null;
+    }
+    return;
+  }
+
+  if (currentHeroAction === nextAction) return;
+
+  nextAction.reset();
+  nextAction.setEffectiveTimeScale(1);
+  nextAction.setEffectiveWeight(1);
+
+  if (currentHeroAction) {
+    currentHeroAction.crossFadeTo(nextAction, 0.25, false);
+  }
+
+  nextAction.play();
+  currentHeroAction = nextAction;
+}
+
 
 const heroLoader = new GLTFLoader();
 
