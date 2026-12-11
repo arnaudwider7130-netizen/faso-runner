@@ -460,14 +460,7 @@ async function loadRealBuildings() {
   `;
 
   try {
-    const url = "https://overpass-api.de/api/interpreter?data="
-      + encodeURIComponent(query);
-
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Bâtiments indisponibles");
-
-    const data = await response.json();
-
+    const data = await fetchOverpass(query);
     data.elements.forEach(building => {
       if (!building.geometry || building.geometry.length < 4) return;
 
