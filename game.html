@@ -467,6 +467,7 @@ async function loadRealBuildings() {
 
   try {
     const data = await fetchOverpass(query);
+    const status = document.getElementById("osm-status");
     data.elements.forEach(building => {
       if (!building.geometry || building.geometry.length < 4) return;
 
@@ -554,7 +555,8 @@ async function loadRealBuildings() {
       }
     });
 
-    console.log("Bâtiments réels chargés :", data.elements.length);
+    console.log("Bâtiments réels reçus :", data.elements.length);
+if (status) status.textContent = "Bâtiments reçus : " + data.elements.length;
 
   } catch (error) {
     console.error("Erreur bâtiments :", error);
