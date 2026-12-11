@@ -790,32 +790,24 @@ function animate() {
     }
 
     
-// Déplacement libre du personnage
-if (running) {
-  const length = Math.hypot(moveX, moveZ) || 1;
+const inputStrength = Math.min(1, Math.hypot(moveX, moveZ));
 
-  player.position.x += (moveX / length) * walkSpeed * dt;
-  player.position.z += (moveZ / length) * walkSpeed * dt;
+if (running && inputStrength > 0.08) {
+  const length = inputStrength;
 
-  // Limites provisoires de la zone
-  player.position.x = THREE.MathUtils.clamp(
-    player.position.x, -30, 30
-  );
+  const moveSpeed = inputStrength < 0.55 ? 3.5 : 11;
 
-  player.position.z = THREE.MathUtils.clamp(
-    player.position.z, -55, 12
-  );
+  player.position.x += (moveX / length) * moveSpeed * dt;
+  player.position.z += (moveZ / length) * moveSpeed * dt;
+
+  playHeroAnimation(inputStrength < 0.55 ? 'walk' : 'run');
+
+  player.position.x = THREE.MathUtils.clamp(player.position.x, -30, 30);
+  player.position.z = THREE.MathUtils.clamp(player.position.z, -55, 12);
+} else {
+  playHeroAnimation('idle');
 }
 
-if (jumping) {
-  player.position.y += jumpVelocity * dt;
-  jumpVelocity -= 19 * dt;
-
-  if (player.position.y <= 0) {
-    player.position.y = 0;
-    jumping = false;
-  }
-}
 
 
    
