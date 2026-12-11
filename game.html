@@ -710,6 +710,115 @@ async function loadRealTrees() {
 loadRealTrees();
 
 
+// HABITANTS DE GOUNGHIN SUR LES CHEMINS PIETONNIERS
+const pedestrians = [];
+
+function createPedestrian(a, b, index) {
+  const person = new THREE.Group();
+
+  const skin = new THREE.MeshStandardMaterial({
+    color: index % 2 ? 0x75452f : 0x9b6545
+  });
+
+  const clothes = new THREE.MeshStandardMaterial({
+    color: [0x176b55, 0x2454a4, 0xb87825, 0xeeeeee][index % 4]
+  });
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.19, 0.24, 0.75, 8),
+    clothes
+  );
+  body.position.y = 0.95;
+  person.add(body);
+
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.17, 12, 10),
+    skin
+  );
+  head.position.y = 1.48;
+  person.add(head);
+
+  const legs = [];
+
+  for (let side of [-1, 1]) {
+    const leg = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.065, 0.07, 0.55, 7),
+      new THREE.MeshStandardMaterial({color:0x263044})
+    );
+    leg.position.set(side * 0.11, 0.35, 0);
+    person.add(leg);
+    legs.push(leg);
+  }
+
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  const length = Math.hypot(dx, dz);
+
+  person.position.set(a.x, 0, a.z);
+  person.rotation.y = Math.atan2(dx, dz);
+  scene.add(person);
+
+  pedestrians.push({
+    person, a, b, length,
+    progress: Math.random(),
+    direction: 1,
+    speed: 0.7 + Math.random() * 0.5,
+    legs,
+    phase: Math.random() * 6
+  });
+}
+
+async function loadRealPedestrians() {
+  const query = `
+    [out:json][timeout:25];
+    way["highway"~"^(footway|pedestrian|path|steps)$"]
+    (12.35056,-1.55512,12.36314,-1.54226);
+    out geom;
+  `;
+
+  try {
+    const url = "https://overpass-api.de/api/interpreter?data="
+      + encodeURIComponent(query);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Chemins indisponibles");
+
+    const data = await response.json();
+    let count = 0;
+
+    for (const way of data.elements) {
+      if (!way.geometry || way.geometry.length < 2) continue;
+
+      for (let i = 0; i < way.geometry.length - 1; i++) {
+        if (count >= 20) break;
+
+        const a = geoToGame(
+          way.geometry[i].lat,
+          way.geometry[i].lon
+        );
+
+        const b = geoToGame(
+          way.geometry[i + 1].lat,
+          way.geometry[i + 1].lon
+        );
+
+        if (Math.hypot(b.x-a.x, b.z-a.z) < 20) continue;
+
+        createPedestrian(a, b, count);
+        count++;
+      }
+
+      if (count >= 20) break;
+    }
+
+    console.log("Piétons chargés :", count);
+
+  } catch (error) {
+    console.error("Erreur piétons :", error);
+  }
+}
+
+loadRealPedestrians();
 
 // Personnage : FASO HERO
 
