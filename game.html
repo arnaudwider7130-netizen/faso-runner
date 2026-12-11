@@ -1550,7 +1550,58 @@ const directions = [
 
 document.getElementById("player-direction").textContent =
   directions[Math.round(bearing / 45) % 8]; 
+// IDENTIFICATION DE LA RUE OU DU BOULEVARD
+roadHudCounter++;
 
+if (roadHudCounter >= 15) {
+  roadHudCounter = 0;
+
+  let nearestRoad = null;
+  let minDistance = Infinity;
+
+  for (const road of roadSegments) {
+    const vx = road.bx - road.ax;
+    const vz = road.bz - road.az;
+
+    const lengthSquared = vx * vx + vz * vz;
+
+    const t = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1,
+      ((player.position.x - road.ax) * vx +
+       (player.position.z - road.az) * vz) / lengthSquared
+    ));
+
+    const px = road.ax + t * vx;
+    const pz = road.az + t * vz;
+
+    const distance = Math.hypot(
+      player.position.x - px,
+      player.position.z - pz
+    );
+
+    if (distance < minDistance) {
+      minDistance = distance;
+      nearestRoad = road;
+    }
+  }
+
+  document.getElementById("player-street").textContent =
+    nearestRoad && minDistance < 35 ? nearestRoad.name : "Hors voie";
+
+  const roadTypes = {
+    primary: "Route principale",
+    secondary: "Route secondaire",
+    tertiary: "Rue principale",
+    residential: "Rue résidentielle",
+    unclassified: "Voie locale",
+    service: "Voie de service",
+    living_street: "Zone de circulation apaisée"
+  };
+
+  document.getElementById("player-road-type").textContent =
+    nearestRoad && minDistance < 35
+      ? roadTypes[nearestRoad.type] || "Voie"
+      : "Non identifié";
+}
   renderer.render(scene,camera);
 }
 
