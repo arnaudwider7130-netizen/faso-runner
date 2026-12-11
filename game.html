@@ -212,6 +212,24 @@ body {
   🎯 MISSIONS
 </button>
 <div id="message">GOUGHIN — PRÊT À COURIR !</div>
+ <div id="location-panel" style="
+position:absolute;
+top:65px;
+left:10px;
+z-index:15;
+background:#092b20ee;
+color:white;
+padding:10px 13px;
+border:1px solid #4fbb83;
+border-radius:10px;
+font-size:12px;
+line-height:1.7;
+min-width:205px;">
+  📍 POSITION DU JOUEUR<br>
+  Latitude : <span id="player-lat">--</span><br>
+  Longitude : <span id="player-lon">--</span><br>
+  🧭 Direction : <span id="player-direction">Nord</span>
+</div> 
 <div id="osm-status" style="position:absolute;top:155px;left:10px;z-index:20;background:#102b3b;color:white;padding:8px;border-radius:8px;font-size:12px;">
   Vérification des données du quartier...
 </div>
