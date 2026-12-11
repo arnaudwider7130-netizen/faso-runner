@@ -542,17 +542,28 @@ heroLoader.load(
 
     heroMixer = new THREE.AnimationMixer(hero3D);
 
-    const stepAnimation = gltf.animations.find(
-      clip => /walk|run/i.test(clip.name)
-    ) || gltf.animations[0];
+gltf.animations.forEach(clip => {
+  const action = heroMixer.clipAction(clip);
+  action.setLoop(THREE.LoopRepeat);
 
-    if (stepAnimation) {
-      const action = heroMixer.clipAction(stepAnimation);
-      action.reset();
-      action.setLoop(THREE.LoopRepeat);
-      action.play();
-      console.log("Animation active :", stepAnimation.name);
-    }
+  if (/idle|stand/i.test(clip.name)) {
+    heroActions.idle = action;
+  } else if (/walk/i.test(clip.name)) {
+    heroActions.walk = action;
+  } else if (/run/i.test(clip.name)) {
+    heroActions.run = action;
+  }
+
+  console.log("Animation trouvée :", clip.name);
+});
+
+if (!heroActions.walk && !heroActions.run && gltf.animations.length > 0) {
+  heroActions.walk = heroMixer.clipAction(gltf.animations[0]);
+}
+
+playHeroAnimation('idle');
+
+    
   },
   undefined,
   function(error) {
