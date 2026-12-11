@@ -603,6 +603,56 @@ const material = new THREE.MeshStandardMaterial({
 
       scene.add(mesh);
 
+      // FENÊTRES DES BÂTIMENTS
+      const detailedBuilding =
+        Boolean(tags.name) ||
+        ["commercial", "office", "apartments", "school", "hospital"]
+          .includes(tags.building);
+
+      if (detailedBuilding && height >= 6) {
+        const windowMaterial = new THREE.MeshStandardMaterial({
+          color: 0x263f50,
+          roughness: 0.3,
+          metalness: 0.25
+        });
+
+        const windowGroup = new THREE.Group();
+
+        for (let i = 0; i < points.length; i++) {
+          const a = points[i];
+          const b = points[(i + 1) % points.length];
+
+          const dx = b.x - a.x;
+          const dz = b.z - a.z;
+          const edgeLength = Math.hypot(dx, dz);
+
+          const count = Math.min(3, Math.floor(edgeLength / 4));
+          if (count < 1) continue;
+
+          for (let floor = 0; floor < Math.floor((height - 1.2) / 3); floor++) {
+            for (let w = 1; w <= count; w++) {
+              const t = w / (count + 1);
+
+              const windowMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.9, 1.1, 0.08),
+                windowMaterial
+              );
+
+              windowMesh.position.set(
+                a.x + dx * t - (dz / edgeLength) * 0.06,
+                1.7 + floor * 3,
+                a.z + dz * t + (dx / edgeLength) * 0.06
+              );
+
+              windowMesh.rotation.y = Math.atan2(-dz, dx);
+              windowGroup.add(windowMesh);
+            }
+          }
+        }
+
+        scene.add(windowGroup);
+      }
+
       if (tags.name) {
         const center = points.reduce(
           (sum, p) => ({
