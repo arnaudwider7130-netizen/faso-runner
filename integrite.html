@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTÉGRITÉ BF | FASO RUNNER</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#fff;
+  background:#071b16;
+}
+header{
+  padding:22px 18px;
+  background:linear-gradient(120deg,#075c46,#092d24);
+  border-bottom:3px solid #e5b832;
+}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#f2c542}
+header p{color:#d7eee5;margin-bottom:0}
+.hero{
+  padding:55px 22px;
+  text-align:center;
+  background:linear-gradient(160deg,#075c46,#10251e);
+}
+.flag{font-size:42px}
+.hero h1{font-size:34px;margin:15px 0}
+.hero p{line-height:1.6;color:#e0eee8}
+.hero button{
+  padding:14px 22px;
+  margin-top:15px;
+  border:0;
+  border-radius:30px;
+  background:#f2c542;
+  color:#14251d;
+  font-weight:bold;
+  font-size:15px;
+}
+main{padding:25px 16px;max-width:950px;margin:auto}
+h2{color:#f2c542}
+.intro{line-height:1.7;color:#d2e3dc}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
+  margin-top:22px;
+}
+.card{
+  background:#10352a;
+  border:1px solid #28634e;
+  border-radius:16px;
+  padding:20px 14px;
+  min-height:145px;
+}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 7px}
+.card p{font-size:13px;line-height:1.5;color:#c8ddd4}
+.challenge{
+  margin-top:30px;
+  padding:22px;
+  border-radius:18px;
+  background:#102e25;
+  border:1px solid #e2b63a;
+}
+.challenge button{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:1px solid #52836f;
+  border-radius:10px;
+  background:#174737;
+  color:white;
+  text-align:left;
+  font-size:15px;
+}
+.challenge button:active{background:#287653}
+#result{margin-top:15px;color:#f2c542;font-weight:bold}
+.back{
+  display:block;
+  text-align:center;
+  margin:30px auto;
+  color:#f2c542;
+  text-decoration:none;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#04110e;
+  color:#9bb8aa;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🇧🇫 INTÉGRITÉ <span>BF</span></div>
+  <p>Les valeurs qui construisent notre avenir.</p>
+</header>
+
+<section class="hero">
+  <div class="flag">🇧🇫</div>
+  <h1>Agir avec intégrité.</h1>
+  <p>
+    Découvrons ensemble les valeurs citoyennes,
+    protégeons notre patrimoine et construisons
+    un Burkina Faso responsable et solidaire.
+  </p>
+  <button onclick="document.getElementById('espaces').scrollIntoView({behavior:'smooth'})">
+    DÉCOUVRIR NOS ESPACES
+  </button>
+</section>
+
+<main>
+  <section id="espaces">
+    <h2>Explore les valeurs citoyennes</h2>
+    <p class="intro">
+      L'intégrité commence par nos choix quotidiens :
+      respecter les autres, agir honnêtement et
+      contribuer positivement à notre communauté.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="emoji">🤝</div>
+        <h3>Citoyenneté</h3>
+        <p>Respect, responsabilité et participation à la vie collective.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">⚖️</div>
+        <h3>Intégrité</h3>
+        <p>Honnêteté, transparence et respect des engagements.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🏛️</div>
+        <h3>Patrimoine</h3>
+        <p>Découvrir et préserver notre histoire et nos richesses culturelles.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🌱</div>
+        <h3>Environnement</h3>
+        <p>Protéger notre cadre de vie et les ressources naturelles.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🕊️</div>
+        <h3>Cohésion sociale</h3>
+        <p>Promouvoir le dialogue, la paix et le respect des différences.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">📚</div>
+        <h3>Éducation</h3>
+        <p>Apprendre à faire des choix responsables et éclairés.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="challenge">
+    <h2>🎯 Le défi citoyen</h2>
+    <p>Tu remarques des déchets dans un espace public. Quelle attitude est la plus responsable ?</p>
+
+    <button onclick="answer(false)">A. Les ignorer systématiquement.</button>
+    <button onclick="answer(true)">B. Adopter un geste adapté et encourager la propreté collective.</button>
+    <button onclick="answer(false)">C. Accuser quelqu'un sans vérifier les faits.</button>
+
+    <div id="result"></div>
+  </section>
+
+  <a class="back" href="index.html">← RETOUR À FASO RUNNER</a>
+</main>
+
+<footer>
+  INTÉGRITÉ BF · Un espace de découverte et d'éducation citoyenne.<br>
+  © 2026 FASO RUNNER
+</footer>
+
+<script>
+function answer(correct){
+  const result=document.getElementById("result");
+  if(correct){
+    result.textContent="Bravo ! Un geste responsable contribue au bien commun. 🇧🇫";
+  }else{
+    result.textContent="Réfléchis encore : quelle action contribue réellement à l'intérêt collectif ?";
+  }
+}
+</script>
+
+</body>
+</html>
