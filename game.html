@@ -279,7 +279,7 @@ async function loadRealRoads() {
   const query = `
     [out:json][timeout:25];
     way["highway"~"^(primary|secondary|tertiary|residential|unclassified|service|living_street)$"]
-    (12.35505,-1.55069,12.35865,-1.54669);
+    (12.35056,-1.55512,12.36314,-1.54226);
     out geom;
   `;
 
@@ -385,7 +385,7 @@ async function loadRealBuildings() {
   const query = `
     [out:json][timeout:25];
     way["building"]
-    (12.35505,-1.55069,12.35865,-1.54669);
+    (12.35056,-1.55512,12.36314,-1.54226);
     out tags geom;
   `;
 
