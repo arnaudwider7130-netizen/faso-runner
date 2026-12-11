@@ -313,6 +313,37 @@ const OSM_CENTER = {
   lon: -1.54869
 };
 
+// SERVEURS OPENSTREETMAP DE SECOURS
+const OVERPASS_SERVERS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
+];
+
+async function fetchOverpass(query) {
+  let lastError;
+
+  for (const server of OVERPASS_SERVERS) {
+    try {
+      const response = await fetch(
+        server + "?data=" + encodeURIComponent(query)
+      );
+
+      if (!response.ok) {
+        throw new Error("Serveur indisponible : " + server);
+      }
+
+      return await response.json();
+
+    } catch (error) {
+      console.warn(error);
+      lastError = error;
+    }
+  }
+
+  throw lastError || new Error("Aucun serveur Overpass disponible");
+}
+
 function geoToGame(lat, lon) {
   return {
     x: (lon - OSM_CENTER.lon) * 111320 *
