@@ -414,6 +414,48 @@ async function loadRealRoads() {
         roadMesh.rotation.y = Math.atan2(dx, dz);
         scene.add(roadMesh);
       }
+      // VEGETATION LE LONG DES GRANDES VOIES
+if (
+  ["primary", "secondary", "tertiary"].includes(way.tags.highway)
+) {
+  const spacing = 45;
+
+  for (let d = spacing; d < length; d += spacing) {
+    const t = d / length;
+    const px = a.x + dx * t;
+    const pz = a.z + dz * t;
+
+    const sideX = -dz / length;
+    const sideZ = dx / length;
+
+    for (const side of [-1, 1]) {
+      const tree = new THREE.Group();
+
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.15, 0.2, 2, 7),
+        new THREE.MeshStandardMaterial({color: 0x704326})
+      );
+      trunk.position.y = 1;
+      tree.add(trunk);
+
+      const leaves = new THREE.Mesh(
+        new THREE.SphereGeometry(1.2, 8, 6),
+        new THREE.MeshStandardMaterial({color: 0x176b32})
+      );
+      leaves.position.y = 2.5;
+      leaves.scale.set(1.2, 0.8, 1.2);
+      tree.add(leaves);
+
+      tree.position.set(
+        px + sideX * side * 7,
+        0,
+        pz + sideZ * side * 7
+      );
+
+      scene.add(tree);
+    }
+  }
+}
       // NOM REEL DE LA VOIE
 if (way.tags && way.tags.name) {
   const middle = way.geometry[
