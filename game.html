@@ -854,10 +854,7 @@ cape.rotation.z = Math.sin(runCycle*0.4)*0.06;
         scene.remove(o.mesh);
         objects.splice(i,1);
       }
-             }
-
-    if(elapsed>20) speed=19;
-    if(elapsed>45) speed=21;
+    }
   }
 if (heroMixer) heroMixer.update(dt);
 
