@@ -378,6 +378,7 @@ function geoToGame(lat, lon) {
 }
 // MÉMOIRE DES RUES ET BOULEVARDS
 const roadSegments = [];
+let roadHudCounter=0;
 async function loadRealRoads() {
   const query = `
     [out:json][timeout:25];
