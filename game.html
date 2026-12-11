@@ -604,11 +604,8 @@ const material = new THREE.MeshStandardMaterial({
       scene.add(mesh);
 
       // FENÊTRES DES BÂTIMENTS
-      const detailedBuilding =
-        Boolean(tags.name) ||
-        ["commercial", "office", "apartments", "school", "hospital"]
-          .includes(tags.building);
-
+      const detailedBuilding = true;
+        
       if (detailedBuilding && height >= 6) {
         const windowMaterial = new THREE.MeshStandardMaterial({
           color: 0x263f50,
