@@ -575,17 +575,20 @@ async function loadRealBuildings() {
 
       height = Math.max(2.5, Math.min(height, 30));
 
-      const color = tags.building === "commercial"
-        ? 0xc7ad83
-        : tags.building === "industrial"
-        ? 0x999999
-        : 0xd6b98e;
+      const color =
+  tags.building === "commercial" ? 0xd8d0bd :
+  tags.building === "industrial" ? 0x9da8ad :
+  tags.building === "apartments" ? 0xe8dfcc :
+  tags.building === "office" ? 0xb9d2df :
+  tags.building === "school" ? 0xe2c58f :
+  tags.building === "hospital" ? 0xe8e8e2 :
+  0xd8c6a8;
 
-      const material = new THREE.MeshStandardMaterial({
-        color,
-        roughness: 0.9
-      });
-
+const material = new THREE.MeshStandardMaterial({
+  color,
+  roughness: 0.72,
+  metalness: 0.08
+});
       const geometry = new THREE.ExtrudeGeometry(shape, {
         depth: height,
         bevelEnabled: false
@@ -655,29 +658,6 @@ ground.rotation.x = -Math.PI/2;
 ground.position.z = -25;
 ground.receiveShadow = true;
 scene.add(ground);
-
-const road = new THREE.Mesh(
-  new THREE.PlaneGeometry(9, 150),
-  new THREE.MeshStandardMaterial({color:0x444444})
-);
-road.rotation.x = -Math.PI/2;
-road.position.y = 0.02;
-road.position.z = -25;
-scene.add(road);
-
-// Lignes de la route
-const stripes = [];
-for(let z=-65; z<15; z+=8) {
-  for(let x of [-1.5, 1.5]) {
-    const line = new THREE.Mesh(
-      new THREE.BoxGeometry(0.09,0.025,3),
-      new THREE.MeshBasicMaterial({color:0xffffff})
-    );
-    line.position.set(x,0.05,z);
-    scene.add(line);
-    stripes.push(line);
-  }
-}
 
 // Décors de Gounghin
 const scenery = [];
