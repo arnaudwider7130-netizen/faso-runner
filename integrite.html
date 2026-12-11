@@ -168,6 +168,7 @@ footer{
   <section class="challenge">
     <h2>🎯 Le défi citoyen</h2>
     <p>Tu remarques des déchets dans un espace public. Quelle attitude est la plus responsable ?</p>
+    <p id="score">🏆 Points citoyens : 0</p>
 
     <button onclick="answer(false)">A. Les ignorer systématiquement.</button>
     <button onclick="answer(true)">B. Adopter un geste adapté et encourager la propreté collective.</button>
@@ -183,15 +184,30 @@ footer{
   INTÉGRITÉ BF · Un espace de découverte et d'éducation citoyenne.<br>
   © 2026 FASO RUNNER
 </footer>
+let points = 0;
+let answered = false;
 
-<script>
 function answer(correct){
-  const result=document.getElementById("result");
-  if(correct){
-    result.textContent="Bravo ! Un geste responsable contribue au bien commun. 🇧🇫";
-  }else{
-    result.textContent="Réfléchis encore : quelle action contribue réellement à l'intérêt collectif ?";
+  const result = document.getElementById("result");
+
+  if(answered){
+    result.textContent = "Défi déjà réussi ! Passe au prochain défi bientôt. 🇧🇫";
+    return;
   }
+
+  if(correct){
+    points += 10;
+    answered = true;
+    document.getElementById("score").textContent =
+      "🏆 Points citoyens : " + points;
+    result.textContent =
+      "Bravo ! +10 points citoyens. Tu contribues au bien commun ! 🇧🇫";
+  }else{
+    result.textContent =
+      "Pas encore ! Réfléchis et essaie une autre réponse.";
+  }
+}
+
 }
 </script>
 
