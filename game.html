@@ -113,7 +113,27 @@ body {
   font-weight: bold;
   touch-action: none;
 }
+#zoom-controls {
+  position: absolute;
+  right: 25px;
+  bottom: 155px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
+#zoom-controls button {
+  width: 52px;
+  height: 52px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #092b20dd;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  touch-action: manipulation;
+}
 
 #restart {
   display: none;
