@@ -336,7 +336,9 @@ if (status) status.textContent = "Connexion aux serveurs OpenStreetMap...";
         throw new Error("Serveur indisponible : " + server);
       }
 
-      return await response.json();
+      const data = await response.json();
+if (status) status.textContent = "Connexion OpenStreetMap réussie !";
+return data;
 
     } catch (error) {
       console.warn(error);
