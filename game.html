@@ -206,11 +206,11 @@ camera.lookAt(0, 1, 0);
 let cameraZoom = 9;
 
 document.getElementById("zoom-in").addEventListener("click", () => {
-  cameraZoom = Math.max(4, cameraZoom - 1);
+  cameraZoom = Math.max(4, cameraZoom - 3);
 });
 
 document.getElementById("zoom-out").addEventListener("click", () => {
-  cameraZoom = Math.min(22, cameraZoom + 1);
+  cameraZoom = Math.min(100, cameraZoom + 2);
 });  
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
