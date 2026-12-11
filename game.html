@@ -854,13 +854,7 @@ cape.rotation.z = Math.sin(runCycle*0.4)*0.06;
         scene.remove(o.mesh);
         objects.splice(i,1);
       }
-        }
-
-    // Défilement du décor
-    scenery.forEach(item=>{
-      item.position.z+=speed*dt;
-      if(item.position.z>15) item.position.z=-75;
-    });
+             }
 
     if(elapsed>20) speed=19;
     if(elapsed>45) speed=21;
