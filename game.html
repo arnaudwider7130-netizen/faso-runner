@@ -345,7 +345,7 @@ return data;
       lastError = error;
     }
   }
-
+if (status) status.textContent = "Échec : serveurs OpenStreetMap indisponibles.";
   throw lastError || new Error("Aucun serveur Overpass disponible");
 }
 
