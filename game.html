@@ -430,7 +430,7 @@ roadSegments.push({
         if (length < 0.5) continue;
 
         const roadMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(width, 0.05, length),
+          new THREE.BoxGeometry(width, 0.05, length),VEGETATION
           roadMaterial
         );
 
@@ -443,48 +443,56 @@ roadSegments.push({
         roadMesh.rotation.y = Math.atan2(dx, dz);
         scene.add(roadMesh);
       }
-      if(false){
-      // VEGETATION LE LONG DES GRANDES VOIES
-if (
-  ["primary", "secondary", "tertiary"].includes(way.tags.highway)
-) {
-  const spacing = 45;
+      // ARBRES LE LONG DE TOUTES LES VOIES
+const spacing =
+  way.tags.highway === "primary" ? 24 :
+  way.tags.highway === "secondary" ? 22 :
+  way.tags.highway === "tertiary" ? 20 :
+  way.tags.highway === "residential" ? 28 : 32;
 
-  for (let d = spacing; d < length; d += spacing) {
-    const t = d / length;
-    const px = a.x + dx * t;
-    const pz = a.z + dz * t;
+let distanceToNextTree = spacing / 2;
 
-    const sideX = -dz / length;
-    const sideZ = dx / length;
+for (let i = 0; i < way.geometry.length - 1; i++) {
+  const startTree = geoToGame(
+    way.geometry[i].lat,
+    way.geometry[i].lon
+  );
+
+  const endTree = geoToGame(
+    way.geometry[i + 1].lat,
+    way.geometry[i + 1].lon
+  );
+
+  const dxTree = endTree.x - startTree.x;
+  const dzTree = endTree.z - startTree.z;
+  const lengthTree = Math.hypot(dxTree, dzTree);
+
+  if (lengthTree < 0.5) continue;
+
+  const sideX = -dzTree / lengthTree;
+  const sideZ = dxTree / lengthTree;
+
+  for (
+    let d = distanceToNextTree;
+    d < lengthTree;
+    d += spacing
+  ) {
+    const t = d / lengthTree;
 
     for (const side of [-1, 1]) {
-      const tree = new THREE.Group();
-
-      const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.15, 0.2, 2, 7),
-        new THREE.MeshStandardMaterial({color: 0x704326})
+      makeTree(
+        startTree.x + dxTree * t + sideX * side * (width / 2 + 5),
+        startTree.z + dzTree * t + sideZ * side * (width / 2 + 5)
       );
-      trunk.position.y = 1;
-      tree.add(trunk);
-
-      const leaves = new THREE.Mesh(
-        new THREE.SphereGeometry(1.2, 8, 6),
-        new THREE.MeshStandardMaterial({color: 0x176b32})
-      );
-      leaves.position.y = 2.5;
-      leaves.scale.set(1.2, 0.8, 1.2);
-      tree.add(leaves);
-
-      tree.position.set(
-        px + sideX * side * 7,
-        0,
-        pz + sideZ * side * 7
-      );
-
-      scene.add(tree);
     }
   }
+
+  distanceToNextTree =
+    distanceToNextTree + spacing -
+    Math.floor((distanceToNextTree + spacing - 0.001) / spacing) * spacing;
+
+  if (distanceToNextTree < 0.5) {
+    distanceToNextTree = spacing;
   }
 }
       // NOM REEL DE LA VOIE
