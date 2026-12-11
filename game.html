@@ -652,6 +652,56 @@ const material = new THREE.MeshStandardMaterial({
 
         scene.add(windowGroup);
       }
+      
+      // PORTES ET ENTREES DES BATIMENTS
+      if (detailedBuilding && height >= 2.5) {
+        let longestA = null;
+        let longestB = null;
+        let longestLength = 0;
+
+        for (let i = 0; i < points.length; i++) {
+          const a = points[i];
+          const b = points[(i + 1) % points.length];
+          const length = Math.hypot(b.x - a.x, b.z - a.z);
+
+          if (length > longestLength) {
+            longestLength = length;
+            longestA = a;
+            longestB = b;
+          }
+        }
+
+        if (longestLength > 2.2) {
+          const dx = longestB.x - longestA.x;
+          const dz = longestB.z - longestA.z;
+
+          const doorX = longestA.x + dx * 0.22 - (dz / longestLength) * 0.1;
+          const doorZ = longestA.z + dz * 0.22 + (dx / longestLength) * 0.1;
+          const angle = Math.atan2(-dz, dx);
+
+          const frame = new THREE.Mesh(
+            new THREE.BoxGeometry(1.18, 2.3, 0.14),
+            new THREE.MeshStandardMaterial({ color: 0xe5d5b8 })
+          );
+
+          frame.position.set(doorX, 1.15, doorZ);
+          frame.rotation.y = angle;
+          scene.add(frame);
+
+          const door = new THREE.Mesh(
+            new THREE.BoxGeometry(0.94, 2.05, 0.08),
+            new THREE.MeshStandardMaterial({
+              color: 0x68452e,
+              roughness: 0.65
+            })
+          );
+
+          door.position.set(doorX, 1.08, doorZ);
+          door.rotation.y = angle;
+          scene.add(door);
+        }
+      }
+
 
       if (tags.name) {
         const center = points.reduce(
