@@ -784,11 +784,6 @@ function animate() {
     distance+=speed*dt;
     spawnTimer+=dt;
 
-    if(spawnTimer>1.15) {
-      spawn();
-      spawnTimer=0;
-    }
-
     
 const inputStrength = Math.min(1, Math.hypot(moveX, moveZ));
 
