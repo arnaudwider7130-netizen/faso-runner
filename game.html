@@ -788,13 +788,7 @@ async function loadRealPedestrians() {
   `;
 
   try {
-    const url = "https://overpass-api.de/api/interpreter?data="
-      + encodeURIComponent(query);
-
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Chemins indisponibles");
-
-    const data = await response.json();
+    const data = await fetchOverpass(query);
     let count = 0;
 
     for (const way of data.elements) {
