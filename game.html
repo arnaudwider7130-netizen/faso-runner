@@ -418,7 +418,15 @@ async function loadRealRoads() {
         const dx = b.x - a.x;
         const dz = b.z - a.z;
         const length = Math.hypot(dx, dz);
-
+// ENREGISTRER LA RUE POUR LA NAVIGATION
+roadSegments.push({
+  name: way.tags.name || "Voie sans nom",
+  type: way.tags.highway || "unclassified",
+  ax: a.x,
+  az: a.z,
+  bx: b.x,
+  bz: b.z
+});
         if (length < 0.5) continue;
 
         const roadMesh = new THREE.Mesh(
