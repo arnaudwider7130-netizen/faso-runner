@@ -1507,7 +1507,38 @@ camera.lookAt(
   player.position.y + 1.2,
   player.position.z - 3
 );
- 
+// POSITION GEOGRAPHIQUE DU JOUEUR
+const currentLat = OSM_CENTER.lat - player.position.z / 111320;
+
+const currentLon = OSM_CENTER.lon +
+  player.position.x /
+  (111320 * Math.cos(OSM_CENTER.lat * Math.PI / 180));
+
+document.getElementById("player-lat").textContent =
+  currentLat.toFixed(6);
+
+document.getElementById("player-lon").textContent =
+  currentLon.toFixed(6);
+
+// DIRECTION DU PERSONNAGE
+const directionAngle = hero3D
+  ? hero3D.rotation.y
+  : 0;
+
+const bearing = (
+  Math.atan2(
+    Math.sin(directionAngle),
+    -Math.cos(directionAngle)
+  ) * 180 / Math.PI + 360
+) % 360;
+
+const directions = [
+  "Nord", "Nord-Est", "Est", "Sud-Est",
+  "Sud", "Sud-Ouest", "Ouest", "Nord-Ouest"
+];
+
+document.getElementById("player-direction").textContent =
+  directions[Math.round(bearing / 45) % 8]; 
 
   renderer.render(scene,camera);
 }
