@@ -854,13 +854,7 @@ cape.rotation.z = Math.sin(runCycle*0.4)*0.06;
         scene.remove(o.mesh);
         objects.splice(i,1);
       }
-    }
-
-    // Défilement des lignes
-    stripes.forEach(line=>{
-      line.position.z+=speed*dt;
-      if(line.position.z>10) line.position.z=-65;
-    });
+        }
 
     // Défilement du décor
     scenery.forEach(item=>{
