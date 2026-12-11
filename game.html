@@ -644,12 +644,71 @@ for(const wx of [-1,1]){
   scenery.push(group);
 }
 
-for(let z=-65; z<10; z+=12) {
-  makeTree(-7,z);
-  makeTree(7,z-5);
-  makeHouse(-11,z-4,0xd5a15b);
-  makeHouse(11,z+3,0xe2b96e);
+
+// ARBRES REELS DE GOUNGHIN - OPENSTREETMAP
+async function loadRealTrees() {
+  const query = `
+    [out:json][timeout:25];
+    (
+      node["natural"="tree"](12.35056,-1.55512,12.36314,-1.54226);
+      way["natural"="tree_row"](12.35056,-1.55512,12.36314,-1.54226);
+    );
+    out geom;
+  `;
+
+  try {
+    const url = "https://overpass-api.de/api/interpreter?data="
+      + encodeURIComponent(query);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Arbres indisponibles");
+
+    const data = await response.json();
+    let treeCount = 0;
+
+    data.elements.forEach(element => {
+      if (element.type === "node") {
+        const pos = geoToGame(element.lat, element.lon);
+        makeTree(pos.x, pos.z);
+        treeCount++;
+      }
+
+      if (element.type === "way" && element.geometry) {
+        for (let i = 0; i < element.geometry.length - 1; i++) {
+          const a = geoToGame(
+            element.geometry[i].lat,
+            element.geometry[i].lon
+          );
+
+          const b = geoToGame(
+            element.geometry[i + 1].lat,
+            element.geometry[i + 1].lon
+          );
+
+          const distance = Math.hypot(b.x-a.x, b.z-a.z);
+          const count = Math.floor(distance / 10);
+
+          for (let j = 0; j <= count; j++) {
+            const t = (j + 0.5) / (count + 1);
+            makeTree(
+              a.x + (b.x-a.x)*t,
+              a.z + (b.z-a.z)*t
+            );
+            treeCount++;
+          }
+        }
+      }
+    });
+
+    console.log("Arbres réels chargés :", treeCount);
+
+  } catch (error) {
+    console.error("Erreur de chargement des arbres :", error);
+  }
 }
+
+loadRealTrees();
+
 
 
 // Personnage : FASO HERO
