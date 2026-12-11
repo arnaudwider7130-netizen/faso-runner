@@ -361,14 +361,7 @@ async function loadRealRoads() {
   `;
 
   try {
-    const url = "https://overpass-api.de/api/interpreter?data="
-      + encodeURIComponent(query);
-
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Erreur de chargement");
-
-    const data = await response.json();
-
+   const data = await fetchOverpass(query); 
     const roadMaterial = new THREE.MeshStandardMaterial({
       color: 0x454545,
       roughness: 1
