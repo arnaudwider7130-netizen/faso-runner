@@ -1299,6 +1299,37 @@ function animate() {
     distance+=speed*dt;
     spawnTimer+=dt;
 
+    // DEPLACEMENT DES HABITANTS DE GOUNGHIN
+    pedestrians.forEach(p => {
+      p.progress += p.direction * p.speed * dt / p.length;
+
+      if (p.progress >= 1) {
+        p.progress = 1;
+        p.direction = -1;
+      }
+
+      if (p.progress <= 0) {
+        p.progress = 0;
+        p.direction = 1;
+      }
+
+      const t = p.progress;
+
+      p.person.position.x = p.a.x + (p.b.x - p.a.x) * t;
+      p.person.position.z = p.a.z + (p.b.z - p.a.z) * t;
+
+      const dx = (p.b.x - p.a.x) * p.direction;
+      const dz = (p.b.z - p.a.z) * p.direction;
+
+      p.person.rotation.y = Math.atan2(dx, dz);
+
+      p.phase += dt * 7;
+
+      p.legs.forEach((leg, i) => {
+        leg.rotation.x = Math.sin(p.phase + i * Math.PI) * 0.45;
+      });
+    });
+
     
 const inputStrength = Math.min(1, Math.hypot(moveX, moveZ));
 
