@@ -192,7 +192,93 @@ const sun = new THREE.DirectionalLight(0xffffff, 2);
 sun.position.set(-5, 12, 8);
 sun.castShadow = true;
 scene.add(sun);
+// VRAIES ROUTES DE GOUNGHIN - OPENSTREETMAP
+const OSM_CENTER = {
+  lat: 12.35685,
+  lon: -1.54869
+};
 
+function geoToGame(lat, lon) {
+  return {
+    x: (lon - OSM_CENTER.lon) * 111320 *
+       Math.cos(OSM_CENTER.lat * Math.PI / 180),
+    z: -(lat - OSM_CENTER.lat) * 111320
+  };
+}
+
+async function loadRealRoads() {
+  const query = `
+    [out:json][timeout:25];
+    way["highway"~"^(primary|secondary|tertiary|residential|unclassified|service|living_street)$"]
+    (12.35635,-1.54925,12.35735,-1.54813);
+    out geom;
+  `;
+
+  try {
+    const url = "https://overpass-api.de/api/interpreter?data="
+      + encodeURIComponent(query);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Erreur de chargement");
+
+    const data = await response.json();
+
+    const roadMaterial = new THREE.MeshStandardMaterial({
+      color: 0x454545,
+      roughness: 1
+    });
+
+    data.elements.forEach(way => {
+      if (!way.geometry) return;
+
+      let width = 3.5;
+
+      if (way.tags.highway === "primary") width = 8;
+      if (way.tags.highway === "secondary") width = 6;
+      if (way.tags.highway === "tertiary") width = 5;
+      if (way.tags.highway === "residential") width = 4;
+
+      for (let i = 0; i < way.geometry.length - 1; i++) {
+        const a = geoToGame(
+          way.geometry[i].lat,
+          way.geometry[i].lon
+        );
+
+        const b = geoToGame(
+          way.geometry[i + 1].lat,
+          way.geometry[i + 1].lon
+        );
+
+        const dx = b.x - a.x;
+        const dz = b.z - a.z;
+        const length = Math.hypot(dx, dz);
+
+        if (length < 0.5) continue;
+
+        const roadMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(width, 0.05, length),
+          roadMaterial
+        );
+
+        roadMesh.position.set(
+          (a.x + b.x) / 2,
+          0.08,
+          (a.z + b.z) / 2
+        );
+
+        roadMesh.rotation.y = Math.atan2(dx, dz);
+        scene.add(roadMesh);
+      }
+    });
+
+    console.log("Routes réelles chargées :", data.elements.length);
+
+  } catch (error) {
+    console.error("Chargement des routes impossible :", error);
+  }
+}
+
+loadRealRoads();
 // Sol et route
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(100, 150),
