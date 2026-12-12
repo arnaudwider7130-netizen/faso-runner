@@ -1581,8 +1581,8 @@ if (running && inputStrength > 0.08) {
   player.position.z += (moveZ / length) * moveSpeed * dt;
 
   playHeroAnimation(inputStrength < 0.55 ? 'walk' : 'run');
-player.position.x = THREE.MathUtils.clamp(player.position.x, -680, 680);
-player.position.z = THREE.MathUtils.clamp(player.position.z, -680, 680);
+ player.position.x = THREE.MathUtils.clamp(player.position.x, -2930, 560);
+player.position.z = THREE.MathUtils.clamp(player.position.z, -870, 2140);
   
 } else {
   playHeroAnimation('idle');
