@@ -278,7 +278,7 @@ document.getElementById("zoom-in").addEventListener("click", () => {
 });
 
 document.getElementById("zoom-out").addEventListener("click", () => {
-  cameraZoom = Math.min(100, cameraZoom + 2);
+  cameraZoom = Math.min(3000, cameraZoom + 50);
 });  
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
@@ -1641,8 +1641,18 @@ cape.rotation.z = Math.sin(runCycle*0.4)*0.06;
       }
     }
   }
-if (heroMixer) heroMixer.update(dt);
+  // PHYSIQUE DU SAUT
+if (running && jumping) {
+  jumpVelocity -= 20 * dt;
+  player.position.y += jumpVelocity * dt;
 
+  if (player.position.y <= 0) {
+    player.position.y = 0;
+    jumpVelocity = 0;
+    jumping = false;
+  }
+}
+if (heroMixer) heroMixer.update(dt);
 
 if (hero3D) {
   hero3D.position.copy(player.position);
