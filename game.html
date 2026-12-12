@@ -602,7 +602,21 @@ const material = new THREE.MeshStandardMaterial({
       mesh.receiveShadow = true;
 
       scene.add(mesh);
+// TOITURES EN TÔLES
+const roofGeometry = new THREE.ShapeGeometry(shape);
 
+const roofMaterial = new THREE.MeshStandardMaterial({
+  color: 0x65717a,
+  roughness: 0.58,
+  metalness: 0.55,
+  side: THREE.DoubleSide
+});
+
+const roofMesh = new THREE.Mesh(roofGeometry, roofMaterial);
+roofMesh.rotation.x = -Math.PI / 2;
+roofMesh.position.y = height + 0.07;
+roofMesh.receiveShadow = true;
+scene.add(roofMesh);
       // FENÊTRES DES BÂTIMENTS
       const detailedBuilding = true;
         
