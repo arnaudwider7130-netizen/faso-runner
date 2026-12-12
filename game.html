@@ -626,7 +626,8 @@ const material = new THREE.MeshStandardMaterial({
           const count = Math.min(3, Math.floor(edgeLength / 4));
           if (count < 1) continue;
 
-          for (let floor = 0; floor < Math.floor((height - 1.2) / 3); floor++) {
+          const floorCount = Math.max(1, Math.floor((height - 1.2) / 3));
+for (let floor = 0; floor < floorCount; floor++) {
             for (let w = 1; w <= count; w++) {
               const t = w / (count + 1);
 
