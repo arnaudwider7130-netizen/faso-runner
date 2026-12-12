@@ -394,7 +394,7 @@ async function loadRealRoads() {
   const query = `
     [out:json][timeout:25];
     way["highway"~"^(primary|secondary|tertiary|residential|unclassified|service|living_street)$"]
-    (12.357924,-1.542519,12.370504,-1.529659); 
+    (${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
     out geom;
   `;
 
