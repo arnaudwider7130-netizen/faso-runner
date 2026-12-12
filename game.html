@@ -765,21 +765,7 @@ const doorZ = longestA.z + dz * 0.5 + (dx / longestLength) * 0.18;
           door.rotation.y = angle;
           scene.add(door);
         }
-      }
-// AUVENT AU-DESSUS DE LA PORTE
-const awning = new THREE.Mesh(
-  new THREE.BoxGeometry(1.5, 0.12, 0.8),
-  new THREE.MeshStandardMaterial({
-    color: 0x46545e,
-    roughness: 0.5,
-    metalness: 0.6
-  })
-);
-
-awning.position.set(doorX, 2.35, doorZ);
-awning.rotation.y = angle;
-awning.castShadow = true;
-scene.add(awning);
+  }
 
       if (tags.name) {
         const center = points.reduce(
