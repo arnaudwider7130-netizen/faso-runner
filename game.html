@@ -602,6 +602,51 @@ const material = new THREE.MeshStandardMaterial({
       mesh.receiveShadow = true;
 
       scene.add(mesh);
+      // ONDULATIONS DES TÔLES
+const roofPoints = [];
+const roofYs = points.map(p => -p.z);
+const minY = Math.min(...roofYs);
+const maxY = Math.max(...roofYs);
+
+for (let y = minY + 0.2; y < maxY; y += 0.35) {
+  const intersections = [];
+
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i];
+    const b = points[(i + 1) % points.length];
+    const ay = -a.z;
+    const by = -b.z;
+
+    if ((ay <= y && by > y) || (by <= y && ay > y)) {
+      const t = (y - ay) / (by - ay);
+      intersections.push(a.x + (b.x - a.x) * t);
+    }
+  }
+
+  intersections.sort((a, b) => a - b);
+
+  for (let i = 0; i + 1 < intersections.length; i += 2) {
+    roofPoints.push(
+      intersections[i], y, 0.015,
+      intersections[i + 1], y, 0.015
+    );
+  }
+}
+
+const ribGeometry = new THREE.BufferGeometry();
+ribGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(roofPoints, 3)
+);
+
+const ribMaterial = new THREE.LineBasicMaterial({
+  color: 0x35434c
+});
+
+const roofRibs = new THREE.LineSegments(ribGeometry, ribMaterial);
+roofRibs.rotation.x = -Math.PI / 2;
+roofRibs.position.y = height + 0.09;
+scene.add(roofRibs);
 // TOITURES EN TÔLES
 const roofGeometry = new THREE.ShapeGeometry(shape);
 
