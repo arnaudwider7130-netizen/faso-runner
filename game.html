@@ -916,8 +916,8 @@ async function loadRealTrees() {
   const query = `
     [out:json][timeout:25];
     (
-      node["natural"="tree"](12.357924,-1.542519,12.370504,-1.529659);
-      way["natural"="tree_row"](12.35056,-1.55512,12.36314,-1.54226);
+     node["natural"="tree"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+way["natural"="tree_row"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
     );
     out geom;
   `;
