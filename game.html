@@ -672,9 +672,9 @@ for (let floor = 0; floor < floorCount; floor++) {
         if (longestLength > 2.2) {
           const dx = longestB.x - longestA.x;
           const dz = longestB.z - longestA.z;
-
-          const doorX = longestA.x + dx * 0.22 - (dz / longestLength) * 0.1;
-          const doorZ = longestA.z + dz * 0.22 + (dx / longestLength) * 0.1;
+const doorX = longestA.x + dx * 0.5 - (dz / longestLength) * 0.03;
+const doorZ = longestA.z + dz * 0.5 + (dx / longestLength) * 0.03;
+          
           const angle = Math.atan2(-dz, dx);
 
           const frame = new THREE.Mesh(
