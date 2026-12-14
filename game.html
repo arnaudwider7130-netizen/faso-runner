@@ -942,6 +942,45 @@ ground.rotation.x = -Math.PI/2;
 ground.position.set(-1190,0,635); 
 ground.receiveShadow = true;
 scene.add(ground);
+  // AJOUTER 12 VILLAS MODERNES DANS LES ESPACES LIBRES
+Promise.all([roadsReady, buildingsReady]).then(() => {
+  const sudOuest = geoToGame(
+    QUARTIER_ACTIF.limites.sud,
+    QUARTIER_ACTIF.limites.ouest
+  );
+  const nordEst = geoToGame(
+    QUARTIER_ACTIF.limites.nord,
+    QUARTIER_ACTIF.limites.est
+  );
+
+  let maisonsAjoutees = 0;
+  let essais = 0;
+
+  while (maisonsAjoutees < 12 && essais < 1000) {
+    essais++;
+
+    const x = sudOuest.x +
+      Math.random() * (nordEst.x - sudOuest.x);
+    const z = nordEst.z +
+      Math.random() * (sudOuest.z - nordEst.z);
+
+    if (
+      isBuildingSpaceFree(x, z, 12, 10) &&
+      isRoadSpaceFree(x, z)
+    ) {
+      createModernHouse(x, z);
+      buildingFootprints.push({
+        minX: x - 6,
+        maxX: x + 6,
+        minZ: z - 5,
+        maxZ: z + 5
+      });
+      maisonsAjoutees++;
+    }
+  }
+
+  console.log("Villas modernes ajoutées :", maisonsAjoutees);
+});
 
 // Décors de Gounghin
 const scenery = [];
