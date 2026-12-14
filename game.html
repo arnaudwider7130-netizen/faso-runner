@@ -912,7 +912,7 @@ if (status) status.textContent = "Bâtiments reçus : " + data.elements.length;
   }
 }
 
-loadRealBuildings();
+const buildingsReady = loadRealBuildings();
   
 // Sol et route
 const ground = new THREE.Mesh(
