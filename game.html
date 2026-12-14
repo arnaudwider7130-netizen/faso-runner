@@ -561,8 +561,7 @@ if (way.tags && way.tags.name) {
     console.error("Chargement des routes impossible :", error);
   }
 }
-
-loadRealRoads();
+  const roadsReady = loadRealRoads();
 // EMPLACEMENTS DES BATIMENTS EXISTANTS
 const buildingFootprints = [];
 // VERIFIER SI UN ESPACE EST LIBRE
