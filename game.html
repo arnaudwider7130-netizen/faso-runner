@@ -389,6 +389,21 @@ function geoToGame(lat, lon) {
 }
 // MÉMOIRE DES RUES ET BOULEVARDS
 const roadSegments = [];
+  // NOUVELLES VOIES MODERNES DE GOUNGHIN
+function createModernRoad(x, z, angle, length = 32) {
+  const road = new THREE.Mesh(
+    new THREE.BoxGeometry(6, 0.08, length),
+    new THREE.MeshStandardMaterial({
+      color: 0x30363b,
+      roughness: 0.9
+    })
+  );
+
+  road.position.set(x, 0.12, z);
+  road.rotation.y = angle;
+  road.receiveShadow = true;
+  scene.add(road);
+}
 let roadHudCounter=0;
 async function loadRealRoads() {
   const query = `
