@@ -573,6 +573,25 @@ function isBuildingSpaceFree(x, z, width, depth) {
     z - depth / 2 < b.maxZ + 5
   );
 }  
+  // EVITER DE CONSTRUIRE SUR LES ROUTES
+function isRoadSpaceFree(x, z) {
+  return roadSegments.every(road => {
+    const dx = road.bx - road.ax;
+    const dz = road.bz - road.az;
+    const lengthSq = dx * dx + dz * dz;
+
+    if (lengthSq === 0) return true;
+
+    const t = Math.max(0, Math.min(1,
+      ((x - road.ax) * dx + (z - road.az) * dz) / lengthSq
+    ));
+
+    const closestX = road.ax + t * dx;
+    const closestZ = road.az + t * dz;
+
+    return Math.hypot(x - closestX, z - closestZ) > 12;
+  });
+}
   // CONSTRUCTION D'UNE VILLA MODERNE
 function createModernHouse(x, z, width = 12, depth = 10) {
   const house = new THREE.Group();
