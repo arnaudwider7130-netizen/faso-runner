@@ -584,6 +584,16 @@ async function loadRealBuildings() {
       const points = building.geometry.map(point =>
         geoToGame(point.lat, point.lon)
       );
+      // MEMORISER L'EMPRISE DU BATIMENT
+const xs = points.map(p => p.x);
+const zs = points.map(p => p.z);
+
+buildingFootprints.push({
+  minX: Math.min(...xs),
+  maxX: Math.max(...xs),
+  minZ: Math.min(...zs),
+  maxZ: Math.max(...zs)
+});
 
       const shape = new THREE.Shape();
       shape.moveTo(points[0].x, -points[0].z);
