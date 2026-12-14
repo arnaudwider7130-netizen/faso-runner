@@ -563,7 +563,8 @@ if (way.tags && way.tags.name) {
 }
 
 loadRealRoads();
-
+// EMPLACEMENTS DES BATIMENTS EXISTANTS
+const buildingFootprints = [];
 async function loadRealBuildings() {
  const query = `
   [out:json][timeout:60];
