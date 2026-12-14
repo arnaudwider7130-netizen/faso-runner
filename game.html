@@ -565,6 +565,15 @@ if (way.tags && way.tags.name) {
 loadRealRoads();
 // EMPLACEMENTS DES BATIMENTS EXISTANTS
 const buildingFootprints = [];
+// VERIFIER SI UN ESPACE EST LIBRE
+function isBuildingSpaceFree(x, z, width, depth) {
+  return !buildingFootprints.some(b =>
+    x + width / 2 > b.minX - 5 &&
+    x - width / 2 < b.maxX + 5 &&
+    z + depth / 2 > b.minZ - 5 &&
+    z - depth / 2 < b.maxZ + 5
+  );
+}  
 async function loadRealBuildings() {
  const query = `
   [out:json][timeout:60];
