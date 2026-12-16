@@ -1669,10 +1669,13 @@ document.getElementById("drone-toggle").addEventListener("click", () => {
       player.position.z
     );
     drone.visible = true;
+    document.getElementById("drone-controls").style.display = "flex";
     document.getElementById("drone-toggle").textContent =
       "🚁 RETOUR AU HÉROS";
   } else {
     drone.visible = false;
+    document.getElementById("drone-controls").style.display = "none";
+droneVertical = 0;
     moveX = 0;
     moveZ = 0;
     document.getElementById("drone-toggle").textContent =
