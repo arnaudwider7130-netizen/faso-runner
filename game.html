@@ -1824,6 +1824,7 @@ function animate() {
 const inputStrength = Math.min(1, Math.hypot(moveX, moveZ));
 
 if (running && !droneMode && inputStrength > 0.08) {
+  const length = inputStrength;
   const moveSpeed = inputStrength < 0.55 ? 3.5 : 11;
 
   player.position.x += (moveX / length) * moveSpeed * dt;
