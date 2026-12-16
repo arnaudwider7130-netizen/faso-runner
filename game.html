@@ -1679,6 +1679,21 @@ document.getElementById("drone-toggle").addEventListener("click", () => {
       "🚁 MODE DRONE";
   }
 });
+  // Commandes verticales du drone
+document.getElementById("drone-up").addEventListener("pointerdown", () => {
+  if (droneMode) droneVertical = 1;
+});
+
+document.getElementById("drone-down").addEventListener("pointerdown", () => {
+  if (droneMode) droneVertical = -1;
+});
+
+function stopDroneVertical() {
+  droneVertical = 0;
+}
+
+window.addEventListener("pointerup", stopDroneVertical);
+window.addEventListener("pointercancel", stopDroneVertical);
 
 
 function jump() {
