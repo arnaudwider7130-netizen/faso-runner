@@ -1823,9 +1823,7 @@ function animate() {
     
 const inputStrength = Math.min(1, Math.hypot(moveX, moveZ));
 
-if (running && inputStrength > 0.08) {
-  const length = inputStrength;
-
+if (running && !droneMode && inputStrength > 0.08) {
   const moveSpeed = inputStrength < 0.55 ? 3.5 : 11;
 
   player.position.x += (moveX / length) * moveSpeed * dt;
@@ -1839,6 +1837,24 @@ player.position.z = THREE.MathUtils.clamp(player.position.z, -870, 2140);
   playHeroAnimation('idle');
 }
 
+
+// Pilotage horizontal du drone
+if (running && droneMode) {
+  drone.position.x += moveX * 12 * dt;
+  drone.position.z += moveZ * 12 * dt;
+
+  drone.position.x = THREE.MathUtils.clamp(
+    drone.position.x, -2930, 560
+  );
+
+  drone.position.z = THREE.MathUtils.clamp(
+    drone.position.z, -870, 2140
+  );
+
+  droneRotors.forEach(rotor => {
+    rotor.rotation.y += dt * 25;
+  });
+}
 
 
    
