@@ -1484,6 +1484,61 @@ playHeroAnimation('idle');
 );
 
 
+// ===============================
+// DRONE DE MISSION FASO RUNNER
+// ===============================
+
+const drone = new THREE.Group();
+const droneRotors = [];
+
+const droneBody = new THREE.Mesh(
+  new THREE.BoxGeometry(0.65, 0.22, 0.65),
+  new THREE.MeshStandardMaterial({
+    color: 0x202b38,
+    metalness: 0.7,
+    roughness: 0.3
+  })
+);
+drone.add(droneBody);
+
+// Caméra du drone
+const droneCamera = new THREE.Mesh(
+  new THREE.SphereGeometry(0.13, 12, 10),
+  new THREE.MeshStandardMaterial({color: 0x22aaff})
+);
+droneCamera.position.set(0, -0.12, 0.32);
+drone.add(droneCamera);
+
+// Quatre bras et hélices
+for (const x of [-1, 1]) {
+  for (const z of [-1, 1]) {
+    const arm = new THREE.Mesh(
+      new THREE.BoxGeometry(0.75, 0.08, 0.08),
+      new THREE.MeshStandardMaterial({color: 0x687887})
+    );
+    arm.position.set(x * 0.38, 0, z * 0.38);
+    arm.rotation.y = Math.atan2(z, x);
+    drone.add(arm);
+
+    const rotor = new THREE.Group();
+    rotor.position.set(x * 0.72, 0.12, z * 0.72);
+
+    const blade = new THREE.Mesh(
+      new THREE.BoxGeometry(0.65, 0.035, 0.12),
+      new THREE.MeshStandardMaterial({color: 0x35d5c0})
+    );
+    rotor.add(blade);
+    drone.add(rotor);
+    droneRotors.push(rotor);
+  }
+}
+
+drone.visible = false;
+scene.add(drone);
+
+let droneMode = false;
+let droneAltitude = 3;
+
 
 
 // Organisation des trois voies
