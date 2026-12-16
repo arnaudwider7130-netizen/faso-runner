@@ -1869,8 +1869,8 @@ player.position.z = THREE.MathUtils.clamp(player.position.z, -870, 2140);
 
 // Pilotage horizontal du drone
 if (running && droneMode) {
-  drone.position.x += moveX * 25 * dt;
-  drone.position.z += moveZ * 25 * dt;
+  drone.position.x += moveX * 5 * dt;
+  drone.position.z += moveZ * 5 * dt;
 drone.position.y += droneVertical * 8 * dt;
 
 drone.position.y = THREE.MathUtils.clamp(
