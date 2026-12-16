@@ -1647,6 +1647,29 @@ function setDirection(x, z) {
   moveX = x;
   moveZ = z;
 }
+  
+// Activation et désactivation du drone
+document.getElementById("drone-toggle").addEventListener("click", () => {
+  droneMode = !droneMode;
+
+  if (droneMode) {
+    drone.position.set(
+      player.position.x,
+      droneAltitude,
+      player.position.z
+    );
+    drone.visible = true;
+    document.getElementById("drone-toggle").textContent =
+      "🚁 RETOUR AU HÉROS";
+  } else {
+    drone.visible = false;
+    moveX = 0;
+    moveZ = 0;
+    document.getElementById("drone-toggle").textContent =
+      "🚁 MODE DRONE";
+  }
+});
+
 
 function jump() {
   if (running && !jumping) {
