@@ -1547,7 +1547,18 @@ for (const x of [-1, 1]) {
 
     const rotor = new THREE.Group();
     rotor.position.set(x * 0.72, 0.12, z * 0.72);
+const guard = new THREE.Mesh(
+  new THREE.TorusGeometry(0.43, 0.025, 8, 32),
+  new THREE.MeshStandardMaterial({
+    color: 0x35d5c0,
+    metalness: 0.8,
+    roughness: 0.25
+  })
+);
 
+guard.rotation.x = Math.PI / 2;
+guard.position.set(x * 0.72, 0.10, z * 0.72);
+drone.add(guard);
     const blade = new THREE.Mesh(
       new THREE.BoxGeometry(0.65, 0.035, 0.12),
       new THREE.MeshStandardMaterial({color: 0x35d5c0})
