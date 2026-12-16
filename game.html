@@ -1553,7 +1553,7 @@ scene.add(drone);
 
 let droneMode = false;
 let droneAltitude = 3;
-
+let droneVertical = 0;
 
 
 // Organisation des trois voies
@@ -1843,8 +1843,7 @@ player.position.z = THREE.MathUtils.clamp(player.position.z, -870, 2140);
 if (running && droneMode) {
   drone.position.x += moveX * 12 * dt;
   drone.position.z += moveZ * 12 * dt;
-drone.position.y += -moveZ * 0;
-drone.position.y = THREE.MathUtils.clamp(drone.position.y, 2, 40);
+
   drone.position.x = THREE.MathUtils.clamp(
     drone.position.x, -2930, 560
   );
