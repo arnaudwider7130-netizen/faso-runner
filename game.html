@@ -1525,7 +1525,21 @@ const droneBody = new THREE.Mesh(
   })
 );
 drone.add(droneBody);
+// LED de navigation
+const droneLights = [];
 
+for (const x of [-1, 1]) {
+  const led = new THREE.Mesh(
+    new THREE.SphereGeometry(0.07, 12, 12),
+    new THREE.MeshBasicMaterial({
+      color: x === -1 ? 0x00aaff : 0x00ff88
+    })
+  );
+
+  led.position.set(x * 0.38, 0.02, -0.38);
+  drone.add(led);
+  droneLights.push(led);
+}
 // Caméra du drone
 const droneCamera = new THREE.Mesh(
   new THREE.SphereGeometry(0.13, 12, 10),
