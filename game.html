@@ -1410,6 +1410,15 @@ way["natural"="tree_row"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites
 loadRealTrees();
 
 loadRealMarkets();
+  // GARES ROUTIERES MODERNES DE GOUNGHIN
+const gare1 = geoToGame(12.3580, -1.5480);
+createModernBusStation(gare1.x, gare1.z, "GARE DE GOUNGHIN");
+
+const gare2 = geoToGame(12.3515, -1.5410);
+createModernBusStation(gare2.x, gare2.z, "GARE SUD");
+
+const gare3 = geoToGame(12.3640, -1.5550);
+createModernBusStation(gare3.x, gare3.z, "GARE NORD");
 // HABITANTS DE GOUNGHIN SUR LES CHEMINS PIETONNIERS
 const pedestrians = [];
 
