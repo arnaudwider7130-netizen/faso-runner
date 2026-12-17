@@ -2311,25 +2311,33 @@ if (hero3D) {
     hero3D.rotation.y += difference * Math.min(1, dt * 8);
   }
 }
-
 const viewTarget = droneMode ? drone.position : player.position;
 
+const targetHeight = droneMode
+  ? Math.max(35, cameraZoom * 2.2)
+  : cameraZoom * 0.85 + 2;
+
+const targetDistance = droneMode
+  ? cameraZoom * 1.5
+  : cameraZoom * 0.8;
+
 camera.position.x +=
-  (viewTarget.x - camera.position.x) * Math.min(1, dt * 4);
+  (viewTarget.x - camera.position.x) * Math.min(1, dt * 3);
 
 camera.position.y +=
-  ((viewTarget.y + cameraZoom * 0.85 + 2) - camera.position.y)
-  * Math.min(1, dt * 4);
+  ((viewTarget.y + targetHeight) - camera.position.y)
+  * Math.min(1, dt * 3);
 
 camera.position.z +=
-  ((viewTarget.z + cameraZoom * 0.8) - camera.position.z)
-  * Math.min(1, dt * 4);
+  ((viewTarget.z + targetDistance) - camera.position.z)
+  * Math.min(1, dt * 3);
 
 camera.lookAt(
   viewTarget.x,
-  viewTarget.y + (droneMode ? 0 : 1.2),
-  viewTarget.z - 3
+  viewTarget.y,
+  viewTarget.z
 );
+
 // POSITION GEOGRAPHIQUE DU JOUEUR
 const currentLat = OSM_CENTER.lat - player.position.z / 111320;
 
