@@ -1125,15 +1125,12 @@ for(const wx of [-1,1]){
   );
   window.position.set(wx,1.9,1.54);
   group.add(window);
-}
-
+  }
   group.position.set(x,0,z);
   scene.add(group);
   scenery.push(group);
 }
-// CREATION DES ETALS DE MARCHE
-function createMarketStall(x, z, index = 0) {
- // PANNEAU DE NOM DES LIEUX
+   // PANNEAU DE NOM DES LIEUX
 function createPlaceLabel(name, x, z, height = 5) {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
@@ -1167,6 +1164,9 @@ function createPlaceLabel(name, x, z, height = 5) {
 
   return label;
 } 
+// CREATION DES ETALS DE MARCHE
+function createMarketStall(x, z, index = 0) {
+
   const stall = new THREE.Group();
 
   const colors = [0xe53935, 0xf9a825, 0x2e9d50, 0x1565c0];
