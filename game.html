@@ -1208,7 +1208,52 @@ function createMarketStall(x, z, index = 0) {
   scene.add(stall);
   scenery.push(stall);
 }
+// RECHERCHE DES MARCHES DE GOUNGHIN
+async function loadRealMarkets() {
+  const query = `
+    [out:json][timeout:45];
+    (
+      node["amenity"="marketplace"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+      way["amenity"="marketplace"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+      relation["amenity"="marketplace"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+    );
+    out center tags;
+  `;
 
+  try {
+    const data = await fetchOverpass(query);
+    let stallCount = 0;
+
+    for (const market of data.elements) {
+      const lat = market.lat ?? market.center?.lat;
+      const lon = market.lon ?? market.center?.lon;
+
+      if (lat == null || lon == null) continue;
+
+      const center = geoToGame(lat, lon);
+
+      const positions = [
+        [-5, -4], [5, -4], [-5, 4], [5, 4]
+      ];
+
+      for (const [dx, dz] of positions) {
+        const x = center.x + dx;
+        const z = center.z + dz;
+
+        if (!isBuildingSpaceFree(x, z, 4, 3)) continue;
+        if (!isRoadSpaceFree(x, z)) continue;
+
+        createMarketStall(x, z, stallCount);
+        stallCount++;
+      }
+    }
+
+    console.log("Étals de marché créés :", stallCount);
+
+  } catch (error) {
+    console.error("Erreur marchés :", error);
+  }
+    }
 // ARBRES REELS DE GOUNGHIN - OPENSTREETMAP
 async function loadRealTrees() {
   const query = `
