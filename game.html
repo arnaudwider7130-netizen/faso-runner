@@ -957,7 +957,59 @@ if (status) status.textContent = "Bâtiments reçus : " + data.elements.length;
 }
 
 const buildingsReady = loadRealBuildings();
-  
+  // ECOLES REELLES DE GOUNGHIN - OPENSTREETMAP
+async function loadRealSchools() {
+  const query = `
+    [out:json][timeout:45];
+    (
+      node["amenity"="school"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+      way["amenity"="school"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+      relation["amenity"="school"](${QUARTIER_ACTIF.limites.sud},${QUARTIER_ACTIF.limites.ouest},${QUARTIER_ACTIF.limites.nord},${QUARTIER_ACTIF.limites.est});
+    );
+    out center tags;
+  `;
+
+  try {
+    const data = await fetchOverpass(query);
+    let total = 0;
+
+    data.elements.forEach(school => {
+      const lat = school.lat ?? school.center?.lat;
+      const lon = school.lon ?? school.center?.lon;
+
+      if (lat == null || lon == null) return;
+
+      const position = geoToGame(lat, lon);
+      const marker = new THREE.Group();
+
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.12, 2.5, 8),
+        new THREE.MeshStandardMaterial({ color: 0xf5c542 })
+      );
+      pole.position.y = 1.25;
+      marker.add(pole);
+
+      const sign = new THREE.Mesh(
+        new THREE.BoxGeometry(2.2, 0.9, 0.15),
+        new THREE.MeshStandardMaterial({ color: 0x176b45 })
+      );
+      sign.position.y = 2.6;
+      marker.add(sign);
+
+      marker.position.set(position.x, 0, position.z);
+      scene.add(marker);
+
+      const name = school.tags?.name || "ÉCOLE";
+      console.log("École repérée :", name, lat, lon);
+      total++;
+    });
+
+    console.log("Écoles réelles reçues :", total);
+
+  } catch (error) {
+    console.error("Erreur écoles :", error);
+  }
+                          }
 // Sol et route
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(3600, 3200),
