@@ -1000,6 +1000,7 @@ async function loadRealSchools() {
       scene.add(marker);
 
       const name = school.tags?.name || "ÉCOLE";
+      createPlaceLabel(name, position.x, position.z, 4.2);
       console.log("École repérée :", name, lat, lon);
       total++;
     });
@@ -2137,8 +2138,8 @@ player.position.z = THREE.MathUtils.clamp(player.position.z, -870, 2140);
 
 // Pilotage horizontal du drone
 if (running && droneMode) {
-  drone.position.x += moveX * 50* dt;
-  drone.position.z += moveZ * 50* dt;
+  drone.position.x += moveX * 70* dt;
+  drone.position.z += moveZ * 70* dt;
 drone.position.y += droneVertical * 8 * dt;
 
 drone.position.y = THREE.MathUtils.clamp(
