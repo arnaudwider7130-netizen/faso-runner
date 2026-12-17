@@ -1266,7 +1266,8 @@ async function loadRealMarkets() {
       if (lat == null || lon == null) continue;
 
       const center = geoToGame(lat, lon);
-
+const marketName = market.tags?.name || "MARCHÉ DE GOUNGHIN";
+createPlaceLabel(marketName, center.x, center.z, 6);
       const positions = [
         [-5, -4], [5, -4], [-5, 4], [5, 4]
       ];
