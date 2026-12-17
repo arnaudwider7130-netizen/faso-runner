@@ -1165,21 +1165,7 @@ function createPlaceLabel(name, x, z, height = 5) {
 
   return label;
 } 
-  
-// CREATION DES ETALS DE MARCHE
-function createMarketStall(x, z, index = 0) {
-
-  const stall = new THREE.Group();
-
-  const colors = [0xe53935, 0xf9a825, 0x2e9d50, 0x1565c0];
-  const roofColor = colors[index % colors.length];
-
-  const wood = new THREE.MeshStandardMaterial({color:0x80502d});
-  const roofMat = new THREE.MeshStandardMaterial({
-    color:roofColor,
-    roughness:0.8
-  });
-// GARE ROUTIERE MODERNE
+  // GARE ROUTIERE MODERNE
 function createModernBusStation(x, z, name) {
   const station = new THREE.Group();
 
@@ -1241,6 +1227,19 @@ function createModernBusStation(x, z, name) {
 
   createPlaceLabel(name, x, z, 8);
 }
+// CREATION DES ETALS DE MARCHE
+function createMarketStall(x, z, index = 0) {
+
+  const stall = new THREE.Group();
+
+  const colors = [0xe53935, 0xf9a825, 0x2e9d50, 0x1565c0];
+  const roofColor = colors[index % colors.length];
+
+  const wood = new THREE.MeshStandardMaterial({color:0x80502d});
+  const roofMat = new THREE.MeshStandardMaterial({
+    color:roofColor,
+    roughness:0.8
+  });
   // TABLE
   const table = new THREE.Mesh(
     new THREE.BoxGeometry(3,0.18,1.5),
