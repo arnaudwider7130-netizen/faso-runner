@@ -1133,6 +1133,40 @@ for(const wx of [-1,1]){
 }
 // CREATION DES ETALS DE MARCHE
 function createMarketStall(x, z, index = 0) {
+ // PANNEAU DE NOM DES LIEUX
+function createPlaceLabel(name, x, z, height = 5) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#092b20";
+  ctx.fillRect(0, 0, 512, 128);
+
+  ctx.strokeStyle = "#f5c542";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(4, 4, 504, 120);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 38px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(name).substring(0, 25), 256, 64);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  const label = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true
+    })
+  );
+
+  label.position.set(x, height, z);
+  label.scale.set(10, 2.5, 1);
+  scene.add(label);
+
+  return label;
+} 
   const stall = new THREE.Group();
 
   const colors = [0xe53935, 0xf9a825, 0x2e9d50, 0x1565c0];
