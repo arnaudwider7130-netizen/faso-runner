@@ -1131,7 +1131,83 @@ for(const wx of [-1,1]){
   scene.add(group);
   scenery.push(group);
 }
+// CREATION DES ETALS DE MARCHE
+function createMarketStall(x, z, index = 0) {
+  const stall = new THREE.Group();
 
+  const colors = [0xe53935, 0xf9a825, 0x2e9d50, 0x1565c0];
+  const roofColor = colors[index % colors.length];
+
+  const wood = new THREE.MeshStandardMaterial({color:0x80502d});
+  const roofMat = new THREE.MeshStandardMaterial({
+    color:roofColor,
+    roughness:0.8
+  });
+
+  // TABLE
+  const table = new THREE.Mesh(
+    new THREE.BoxGeometry(3,0.18,1.5),
+    wood
+  );
+  table.position.y = 1;
+  stall.add(table);
+
+  // PIEDS DE LA TABLE
+  for (const px of [-1.3,1.3]) {
+    for (const pz of [-0.55,0.55]) {
+      const leg = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12,1,0.12),
+        wood
+      );
+      leg.position.set(px,0.5,pz);
+      stall.add(leg);
+    }
+  }
+
+  // POTEAUX DE L'AUVENT
+  for (const px of [-1.45,1.45]) {
+    for (const pz of [-0.7,0.7]) {
+      const pole = new THREE.Mesh(
+        new THREE.BoxGeometry(0.1,2.3,0.1),
+        wood
+      );
+      pole.position.set(px,1.65,pz);
+      stall.add(pole);
+    }
+  }
+
+  // TOIT COLORÉ
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(3.4,0.16,1.9),
+    roofMat
+  );
+  roof.position.y = 2.8;
+  stall.add(roof);
+
+  // MARCHANDISES
+  const fruitColors = [0xff3333,0xffcc00,0x39a852,0xff8c20];
+
+  for (let i = 0; i < 8; i++) {
+    const fruit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.16,10,8),
+      new THREE.MeshStandardMaterial({
+        color:fruitColors[i % fruitColors.length]
+      })
+    );
+
+    fruit.position.set(
+      -1.1 + (i % 4) * 0.7,
+      1.22,
+      i < 4 ? -0.35 : 0.35
+    );
+
+    stall.add(fruit);
+  }
+
+  stall.position.set(x,0,z);
+  scene.add(stall);
+  scenery.push(stall);
+}
 
 // ARBRES REELS DE GOUNGHIN - OPENSTREETMAP
 async function loadRealTrees() {
