@@ -2612,6 +2612,30 @@ trafficVehicles.forEach(v => {
       });
     });
 
+// CIRCULATION DES BUS ET MINIBUS
+trafficBuses.forEach(v => {
+  v.progress += (v.speed * dt) / v.length;
+
+  if (v.progress >= 1) {
+    v.progress = 0;
+  }
+
+  const t = v.progress;
+
+  const x = v.road.ax +
+    (v.road.bx - v.road.ax) * t;
+
+  const z = v.road.az +
+    (v.road.bz - v.road.az) * t;
+
+  v.bus.position.set(x, 0, z);
+
+  v.bus.rotation.y = Math.atan2(
+    v.road.bx - v.road.ax,
+    v.road.bz - v.road.az
+  );
+});
+
     
 const inputStrength = Math.min(1, Math.hypot(moveX, moveZ));
 
