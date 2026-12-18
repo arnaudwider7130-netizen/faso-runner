@@ -488,6 +488,78 @@ function createTrafficVehicle(road, index) {
     length
   });
 }
+  // CREATION DES BUS ET MINIBUS
+function createTrafficBus(road, index) {
+  const bus = new THREE.Group();
+
+  const colors = [0xffcc00, 0xffffff, 0x176b45, 0x2454a4];
+
+  // Carrosserie
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(2.5, 1.8, 7),
+    new THREE.MeshStandardMaterial({
+      color: colors[index % colors.length],
+      metalness: 0.2,
+      roughness: 0.6
+    })
+  );
+  body.position.y = 1.3;
+  bus.add(body);
+
+  // Fenêtres latérales
+  const windowMaterial = new THREE.MeshStandardMaterial({
+    color: 0x8bc5df,
+    metalness: 0.3,
+    roughness: 0.2
+  });
+
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      const windowMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.04, 0.8, 1.1),
+        windowMaterial
+      );
+      windowMesh.position.set(
+        side * 1.27,
+        1.8,
+        -2.3 + i * 1.5
+      );
+      bus.add(windowMesh);
+    }
+  }
+
+  // Roues
+  const wheelMaterial = new THREE.MeshStandardMaterial({
+    color: 0x171717
+  });
+
+  for (const x of [-1.3, 1.3]) {
+    for (const z of [-2.3, 2.3]) {
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.45, 0.25, 12),
+        wheelMaterial
+      );
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(x, 0.5, z);
+      bus.add(wheel);
+    }
+  }
+
+  scene.add(bus);
+
+  const length = Math.hypot(
+    road.bx - road.ax,
+    road.bz - road.az
+  );
+
+  trafficBuses.push({
+    bus,
+    road,
+    progress: Math.random(),
+    speed: 3 + Math.random() * 2,
+    length
+  });
+}
   // NOUVELLES VOIES MODERNES DE GOUNGHIN
 function createModernRoad(x, z, angle, length = 32) {
   const road = new THREE.Mesh(
