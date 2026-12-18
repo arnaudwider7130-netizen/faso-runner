@@ -2331,7 +2331,9 @@ if (hero3D) {
   }
 }
 const viewTarget = droneMode ? drone.position : player.position;
-
+if (droneMode && droneOrbitActive) {
+  droneOrbitAngle += dt * 0.35;
+}
 const targetHeight = droneMode
   ? Math.max(35, cameraZoom * 2.2)
   : cameraZoom * 0.85 + 2;
