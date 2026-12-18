@@ -1913,7 +1913,17 @@ scene.add(drone);
 let droneMode = false;
 let droneAltitude = 3;
 let droneVertical = 0;
+let droneOrbitActive = false;
+let droneOrbitAngle = 0;
 
+document.getElementById("drone-orbit").addEventListener("click", () => {
+  if (!droneMode) return;
+
+  droneOrbitActive = !droneOrbitActive;
+
+  document.getElementById("drone-orbit").textContent =
+    droneOrbitActive ? "⏸ ARRÊTER ORBITE" : "🔄 ORBITE 360°";
+});
 
 // Organisation des trois voies
 const lanes = [-3, 0, 3];
