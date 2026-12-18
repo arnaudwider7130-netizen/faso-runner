@@ -2305,7 +2305,29 @@ function animate() {
     elapsed+=dt;
     distance+=speed*dt;
     spawnTimer+=dt;
+// CIRCULATION DES VEHICULES
+trafficVehicles.forEach(v => {
+  v.progress += (v.speed * dt) / v.length;
 
+  if (v.progress >= 1) {
+    v.progress = 0;
+  }
+
+  const t = v.progress;
+
+  const x = v.road.ax +
+    (v.road.bx - v.road.ax) * t;
+
+  const z = v.road.az +
+    (v.road.bz - v.road.az) * t;
+
+  v.vehicle.position.set(x, 0, z);
+
+  v.vehicle.rotation.y = Math.atan2(
+    v.road.bx - v.road.ax,
+    v.road.bz - v.road.az
+  );
+});
     // DEPLACEMENT DES HABITANTS DE GOUNGHIN
     pedestrians.forEach(p => {
       p.progress += p.direction * p.speed * dt / p.length;
