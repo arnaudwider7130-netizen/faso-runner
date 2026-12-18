@@ -2323,7 +2323,24 @@ if (droneAudio && droneSoundGain) {
     rotor.rotation.y += dt * 25;
   });
 }
+// ADAPTATION DU SON SELON LA VITESSE
+if (droneAudio && droneOscillators.length > 0) {
+  const speed = Math.sqrt(
+    moveX * moveX + moveZ * moveZ
+  );
 
+  const frequencyBoost = 1 + speed * 0.8;
+
+  droneOscillators.forEach((oscillator, index) => {
+    const baseFrequency = [85, 110, 175][index];
+
+    oscillator.frequency.setTargetAtTime(
+      baseFrequency * frequencyBoost,
+      droneAudio.currentTime,
+      0.12
+    );
+  });
+  }
 
    
 // Animation dynamique de FASO HERO
