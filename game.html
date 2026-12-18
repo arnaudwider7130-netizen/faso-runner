@@ -2041,6 +2041,70 @@ droneVertical = 0;
       "🚁 MODE DRONE";
   }
 });
+  
+// SON DES MOTEURS DU DRONE
+let droneAudio = null;
+let droneOscillators = [];
+let droneSoundGain = null;
+
+function startDroneSound() {
+  if (droneAudio) return;
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  droneAudio = new AudioContextClass();
+  droneSoundGain = droneAudio.createGain();
+  droneSoundGain.gain.setValueAtTime(0, droneAudio.currentTime);
+  droneSoundGain.gain.linearRampToValueAtTime(
+    0.035,
+    droneAudio.currentTime + 0.5
+  );
+  droneSoundGain.connect(droneAudio.destination);
+
+  [85, 110, 175].forEach((frequency, index) => {
+    const oscillator = droneAudio.createOscillator();
+    const volume = droneAudio.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.value = frequency;
+    oscillator.detune.value = index * 4;
+
+    volume.gain.value = index === 2 ? 0.12 : 0.3;
+
+    oscillator.connect(volume);
+    volume.connect(droneSoundGain);
+    oscillator.start();
+
+    droneOscillators.push(oscillator);
+  });
+
+  droneAudio.resume();
+}
+
+function stopDroneSound() {
+  if (!droneAudio) return;
+
+  const context = droneAudio;
+
+  droneSoundGain.gain.cancelScheduledValues(context.currentTime);
+  droneSoundGain.gain.setTargetAtTime(
+    0,
+    context.currentTime,
+    0.08
+  );
+
+  droneOscillators.forEach(oscillator => {
+    oscillator.stop(context.currentTime + 0.4);
+  });
+
+  droneOscillators = [];
+  droneAudio = null;
+  droneSoundGain = null;
+}
+
   // Commandes verticales du drone
 document.getElementById("drone-up").addEventListener("pointerdown", () => {
   if (droneMode) droneVertical = 1;
