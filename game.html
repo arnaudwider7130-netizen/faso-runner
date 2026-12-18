@@ -423,6 +423,70 @@ function geoToGame(lat, lon) {
 }
 // MÉMOIRE DES RUES ET BOULEVARDS
 const roadSegments = [];
+  // CIRCULATION DES VEHICULES DE GOUNGHIN
+const trafficVehicles = [];
+
+function createTrafficVehicle(road, index) {
+  const vehicle = new THREE.Group();
+
+  const colors = [
+    0xffffff, 0x176b45, 0xc83232,
+    0x2454a4, 0xe6b323, 0x30363b
+  ];
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.9, 0.8, 3.8),
+    new THREE.MeshStandardMaterial({
+      color: colors[index % colors.length],
+      metalness: 0.25,
+      roughness: 0.45
+    })
+  );
+  body.position.y = 0.8;
+  vehicle.add(body);
+
+  const cabin = new THREE.Mesh(
+    new THREE.BoxGeometry(1.55, 0.75, 1.8),
+    new THREE.MeshStandardMaterial({
+      color: 0x8bb8c9,
+      metalness: 0.4,
+      roughness: 0.25
+    })
+  );
+  cabin.position.set(0, 1.5, -0.2);
+  vehicle.add(cabin);
+
+  const wheelMaterial = new THREE.MeshStandardMaterial({
+    color: 0x171717
+  });
+
+  for (const x of [-0.95, 0.95]) {
+    for (const z of [-1.2, 1.2]) {
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.38, 0.38, 0.2, 12),
+        wheelMaterial
+      );
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(x, 0.4, z);
+      vehicle.add(wheel);
+    }
+  }
+
+  scene.add(vehicle);
+
+  const length = Math.hypot(
+    road.bx - road.ax,
+    road.bz - road.az
+  );
+
+  trafficVehicles.push({
+    vehicle,
+    road,
+    progress: Math.random(),
+    speed: 5 + Math.random() * 4,
+    length
+  });
+}
   // NOUVELLES VOIES MODERNES DE GOUNGHIN
 function createModernRoad(x, z, angle, length = 32) {
   const road = new THREE.Mesh(
