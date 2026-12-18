@@ -751,6 +751,17 @@ roadsReady.then(() => {
   }
 
   console.log("Véhicules en circulation :", vehicleCount);
+  // MISE EN CIRCULATION DES BUS ET MINIBUS
+const busCount = Math.min(80, usableRoads.length);
+
+for (let i = 0; i < busCount; i++) {
+  createTrafficBus(
+    usableRoads[(i * 3) % usableRoads.length],
+    i
+  );
+}
+
+console.log("Bus en circulation :", busCount);
 });
 // EMPLACEMENTS DES BATIMENTS EXISTANTS
 const buildingFootprints = [];
