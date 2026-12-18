@@ -919,14 +919,30 @@ buildingFootprints.push({
 
       height = Math.max(2.5, Math.min(height, 35));
 
-      const color =
-  tags.building === "commercial" ? 0xd8d0bd :
-  tags.building === "industrial" ? 0x9da8ad :
-  tags.building === "apartments" ? 0xe8dfcc :
-  tags.building === "office" ? 0xb9d2df :
-  tags.building === "school" ? 0xe2c58f :
-  tags.building === "hospital" ? 0xe8e8e2 :
-  0xd8c6a8;
+      // PALETTES DE COULEURS DES BATIMENTS
+const palettes = {
+  commercial: [0xe8b66b, 0xd98c55, 0xf0d49a, 0xc87850],
+  industrial: [0x9da8ad, 0xb6aaa0, 0x89979d],
+  apartments: [0xf1e2c8, 0xe5c9a6, 0xd9d2c4, 0xe8d6bd],
+  office: [0xb9d2df, 0x91b7c9, 0xd5e1e5],
+  school: [0xe2c58f, 0xd9b56e, 0xf0d9a9],
+  hospital: [0xe8e8e2, 0xd5e4dc, 0xf4f0e5],
+  default: [0xd8c6a8, 0xe6d4b8, 0xc9a982, 0xf0e0c5, 0xd6b99a]
+};
+
+const buildingType = palettes[tags.building]
+  ? tags.building
+  : "default";
+
+const buildingKey = String(building.id || tags.name || "batiment");
+
+let colorHash = 0;
+for (let i = 0; i < buildingKey.length; i++) {
+  colorHash = (colorHash * 31 + buildingKey.charCodeAt(i)) | 0;
+}
+
+const colors = palettes[buildingType];
+const color = colors[Math.abs(colorHash) % colors.length];
 
 const material = new THREE.MeshStandardMaterial({
   color,
