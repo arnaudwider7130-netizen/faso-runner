@@ -897,12 +897,27 @@ buildingFootprints.push({
       shape.closePath();
 
       const tags = building.tags || {};
-      let height = parseFloat(tags.height);
+           let height = parseFloat(tags.height);
 
       if (!Number.isFinite(height)) {
-        const levels = parseInt(tags["building:levels"]) || 1;
-        height = Math.max(3, Math.min(levels * 3, 18));
+        const levels = parseInt(tags["building:levels"]);
+
+        if (Number.isFinite(levels) && levels > 0) {
+          height = levels * 3.2;
+        } else if (
+          tags.building === "apartments" ||
+          tags.building === "commercial" ||
+          tags.building === "office"
+        ) {
+          height = 9 + Math.random() * 9;
+        } else if (tags.building === "industrial") {
+          height = 5 + Math.random() * 4;
+        } else {
+          height = 3.5 + Math.random() * 3;
+        }
       }
+
+      height = Math.max(2.5, Math.min(height, 35));
 
       height = Math.max(2.5, Math.min(height, 30));
 
