@@ -2301,6 +2301,16 @@ drone.position.y += droneVertical * 8 * dt;
 drone.position.y = THREE.MathUtils.clamp(
   drone.position.y, 2, 40
 );
+  // ADAPTATION DU SON SELON L'ALTITUDE
+if (droneAudio && droneSoundGain) {
+  const altitudeFactor = drone.position.y / 40;
+
+  droneSoundGain.gain.setTargetAtTime(
+    0.025 + altitudeFactor * 0.025,
+    droneAudio.currentTime,
+    0.15
+  );
+}
   drone.position.x = THREE.MathUtils.clamp(
     drone.position.x, -2930, 560
   );
