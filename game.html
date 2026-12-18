@@ -1045,6 +1045,30 @@ for (let floor = 0; floor < floorCount; floor++) {
 
               windowMesh.rotation.y = Math.atan2(-dz, dx);
               windowGroup.add(windowMesh);
+              // BALCONS DES IMMEUBLES
+if (
+  tags.building === "apartments" &&
+  height >= 9 &&
+  w === 1 &&
+  floor < 4
+) {
+  const balcony = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 0.12, 0.65),
+    new THREE.MeshStandardMaterial({
+      color: 0xb9b4a8,
+      roughness: 0.8
+    })
+  );
+
+  balcony.position.set(
+    windowMesh.position.x - (dz / edgeLength) * 0.3,
+    windowMesh.position.y - 0.65,
+    windowMesh.position.z + (dx / edgeLength) * 0.3
+  );
+
+  balcony.rotation.y = windowMesh.rotation.y;
+  windowGroup.add(balcony);
+}
             }
           }
         }
