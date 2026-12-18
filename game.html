@@ -1585,7 +1585,7 @@ async function loadRealPedestrians() {
       if (!way.geometry || way.geometry.length < 2) continue;
 
       for (let i = 0; i < way.geometry.length - 1; i++) {
-        if (count >= 20) break;
+        if (count >= 220) break;
 
         const a = geoToGame(
           way.geometry[i].lat,
@@ -1603,7 +1603,7 @@ async function loadRealPedestrians() {
         count++;
       }
 
-      if (count >= 20) break;
+      if (count >= 220) break;
     }
 
     console.log("Piétons chargés :", count);
