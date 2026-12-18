@@ -660,6 +660,25 @@ if (way.tags && way.tags.name) {
   }
 }
   const roadsReady = loadRealRoads();
+  // APPARITION DES VEHICULES SUR LES ROUTES
+roadsReady.then(() => {
+  const usableRoads = roadSegments.filter(road => {
+    const length = Math.hypot(
+      road.bx - road.ax,
+      road.bz - road.az
+    );
+
+    return length >= 50;
+  });
+
+  const vehicleCount = Math.min(60, usableRoads.length);
+
+  for (let i = 0; i < vehicleCount; i++) {
+    createTrafficVehicle(usableRoads[i], i);
+  }
+
+  console.log("Véhicules en circulation :", vehicleCount);
+});
 // EMPLACEMENTS DES BATIMENTS EXISTANTS
 const buildingFootprints = [];
 // VERIFIER SI UN ESPACE EST LIBRE
