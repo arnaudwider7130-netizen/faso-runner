@@ -1363,7 +1363,69 @@ async function loadRealSchools() {
 
       schoolBuilding.position.set(position.x, 0, position.z);
       scene.add(schoolBuilding);
+      // ELEVES DANS LA COUR DE L'ECOLE
+      const uniformColors = [
+        0x176b45,
+        0x2454a4,
+        0xe8e1c9,
+        0xb87825
+      ];
 
+      for (let i = 0; i < 12; i++) {
+        const student = new THREE.Group();
+
+        const uniform = new THREE.MeshStandardMaterial({
+          color: uniformColors[i % uniformColors.length]
+        });
+
+        const skin = new THREE.MeshStandardMaterial({
+          color: i % 2 ? 0x75452f : 0x9b6545
+        });
+
+        // Corps
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 0.7, 0.28),
+          uniform
+        );
+        body.position.y = 0.85;
+        student.add(body);
+
+        // Tête
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 10, 8),
+          skin
+        );
+        head.position.y = 1.32;
+        student.add(head);
+
+        // Jambes
+        for (let side of [-1, 1]) {
+          const leg = new THREE.Mesh(
+            new THREE.BoxGeometry(0.13, 0.42, 0.16),
+            new THREE.MeshStandardMaterial({ color: 0x263044 })
+          );
+          leg.position.set(side * 0.12, 0.28, 0);
+          student.add(leg);
+        }
+
+        // Sac à dos
+        const bag = new THREE.Mesh(
+          new THREE.BoxGeometry(0.3, 0.38, 0.16),
+          new THREE.MeshStandardMaterial({ color: 0x9b3428 })
+        );
+        bag.position.set(0, 0.9, -0.21);
+        student.add(bag);
+
+        // Position dans la cour
+        student.position.set(
+          position.x + (Math.random() * 14 - 7),
+          0,
+          position.z + 3.2 + Math.random() * 2.8
+        );
+
+        student.rotation.y = Math.random() * Math.PI * 2;
+        scene.add(student);
+  }
       marker.position.set(position.x, 0, position.z);
       scene.add(marker);
 
