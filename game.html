@@ -609,7 +609,7 @@ function createTrafficBus(road, index) {
     metalness: 0.3,
     roughness: 0.2
   });
-
+  const busWheels = [];
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       const windowMesh = new THREE.Mesh(
@@ -639,6 +639,7 @@ function createTrafficBus(road, index) {
       wheel.rotation.z = Math.PI / 2;
       wheel.position.set(x, 0.5, z);
       bus.add(wheel);
+       busWheels.push(wheel);
     }
   }
 
@@ -651,6 +652,14 @@ function createTrafficBus(road, index) {
 
   trafficBuses.push({
     bus,
+      trafficBuses.push({
+    bus,
+    wheels: busWheels,
+    road,
+    progress: Math.random(),
+    speed: 3 + Math.random() * 2,
+    length
+  });
     road,
     progress: Math.random(),
     speed: 3 + Math.random() * 2,
