@@ -742,6 +742,36 @@ roadSegments.push({
         roadMesh.rotation.y = Math.atan2(dx, dz);
         scene.add(roadMesh);
       }
+      // ÎLOT CENTRAL DES RONDS-POINTS
+if (
+  way.tags.junction === "roundabout" &&
+  way.geometry.length >= 4
+) {
+  const centerGeo = way.geometry.reduce(
+    (acc, point) => ({
+      lat: acc.lat + point.lat / way.geometry.length,
+      lon: acc.lon + point.lon / way.geometry.length
+    }),
+    { lat: 0, lon: 0 }
+  );
+
+  const center = geoToGame(centerGeo.lat, centerGeo.lon);
+
+  const distances = way.geometry.map(point => {
+    const p = geoToGame(point.lat, point.lon);
+    return Math.hypot(p.x - center.x, p.z - center.z);
+  });
+
+  const radius = distances.reduce((a, b) => a + b, 0) / distances.length;
+  const island = new THREE.Mesh(
+    new THREE.CircleGeometry(Math.max(2, radius * 0.65), 32),
+    new THREE.MeshStandardMaterial({ color: 0x4b8b45 })
+  );
+
+  island.rotation.x = -Math.PI / 2;
+  island.position.set(center.x, 0.13, center.z);
+  scene.add(island);
+}
       // ARBRES LE LONG DE TOUTES LES VOIES
 const spacing =
   way.tags.highway === "primary" ? 24 :
@@ -1471,7 +1501,7 @@ ground.rotation.x = -Math.PI/2;
 ground.position.set(-1190,0,635); 
 ground.receiveShadow = true;
 scene.add(ground);
-  // AJOUTER 12 VILLAS MODERNES DANS LES ESPACES LIBRES
+  // AJOUTER 122 VILLAS MODERNES DANS LES ESPACES LIBRES
 Promise.all([roadsReady, buildingsReady]).then(() => {
   const sudOuest = geoToGame(
     QUARTIER_ACTIF.limites.sud,
