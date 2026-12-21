@@ -694,12 +694,15 @@ async function loadRealRoads() {
       if (!way.geometry) return;
 
       let width = 3.5;
-
+      if (way.tags.highway === "motorway" || way.tags.highway === "trunk") width = 11;
+      if (way.tags.highway === "motorway_link" || way.tags.highway === "trunk_link") width = 7;
       if (way.tags.highway === "primary") width = 8;
+      if (way.tags.highway === "primary_link") width = 6;
       if (way.tags.highway === "secondary") width = 6;
-      if (way.tags.highway === "tertiary") width = 5;
+      if (way.tags.highway === "secondary_link") width = 5;
+      if (way.tags.highway === "tertiary" || way.tags.highway === "tertiary_link") width = 5;
       if (way.tags.highway === "residential") width = 4;
-
+      
       for (let i = 0; i < way.geometry.length - 1; i++) {
         const a = geoToGame(
           way.geometry[i].lat,
