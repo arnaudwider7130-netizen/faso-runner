@@ -2780,6 +2780,10 @@ trafficVehicles.forEach(v => {
 
 // CIRCULATION DES BUS ET MINIBUS
 trafficBuses.forEach(v => {
+    // ROTATION DES ROUES DES BUS
+  v.wheels.forEach(wheel => {
+    wheel.rotateY(v.speed * dt / 4);
+  });
   v.progress += (v.speed * dt) / v.length;
 
   if (v.progress >= 1) {
